@@ -12,6 +12,7 @@ import { DomainMarks } from './layers/DomainMarks';
 import { DirectionRail } from './layers/DirectionRail';
 import { DOMAINS } from '@/content/domains';
 import { ExploreBackdrops, ExploreContent, StageEndFade } from './explore/ExploreStage';
+import { ExploreTravel } from './explore/ExploreTravel';
 import { PINNED, PINNED_SCROLL_VH, arrivalTextOut, cueIn, domainAnchorP } from './choreography';
 
 // 3D is lazy: three/r3f/drei are only downloaded on the "full" tier, after the hero HTML is on screen.
@@ -72,6 +73,7 @@ export function PinnedJourney({ onWorldFail }: { onWorldFail?: () => void }) {
           <DiscoverCopy />
           <DomainMarks />
           <ExploreContent />
+          <ExploreTravel />
           <DirectionRail />
         </JourneyProvider>
       </div>

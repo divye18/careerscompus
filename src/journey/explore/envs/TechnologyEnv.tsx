@@ -6,7 +6,12 @@ import { ArtCaption, ArtFrame, Label, Pulse } from './shared';
  * Language: fine technical grid, a processor die with pinned edges, orthogonal traces with 45° bends,
  * vias, labelled blocks, a signal sweep that crosses the die once when the room first opens.
  */
-export const TECH_VIEWBOX = '0 0 1000 700';
+/**
+ * The canvas is 60 units taller than the drawing (traces end at y=660 of 700). The extra band at the bottom holds the caption, which the
+ * frame anchors to its bottom edge, so it sits clear of the lowest traces at every width. Same width, so the artwork keeps its exact scale
+ * and proportions. The room's ratio in registry.tsx and the pulse positions below follow this height (700 / 760).
+ */
+export const TECH_VIEWBOX = '0 0 1000 760';
 
 function TechnologyBackdropImpl() {
   return (
@@ -54,10 +59,11 @@ function TechnologyArtImpl() {
               }}
             />
           </div>
-          <Pulse left={20.5} top={22} />
-          <Pulse left={79.5} top={30} delay={0.9} />
-          <Pulse left={34} top={89} delay={1.7} />
-          <Pulse left={68} top={7.5} delay={2.3} />
+          {/* tops were 22, 30, 89 and 7.5 on the 700-unit canvas; scaled by 700/760 so each dot stays where it was on the drawing */}
+          <Pulse left={20.5} top={20.3} />
+          <Pulse left={79.5} top={27.6} delay={0.9} />
+          <Pulse left={34} top={82} delay={1.7} />
+          <Pulse left={68} top={6.9} delay={2.3} />
         </>
       }
     >
@@ -90,10 +96,8 @@ function TechnologyArtImpl() {
           <g key={`t${k}`}>
             <path d={`M${p} 170V148`} />
             <path d={`M${p} 148V${yEnd + 60}L${p + dx} ${yEnd + 30}V${yEnd}`} strokeOpacity={0.62} />
-            <circle cx={p + dx} cy={yEnd} r={3.5} className="fill-current" stroke="none" />
             <path d={`M${p} 530V552`} />
             <path d={`M${p} 552V${640 - yEnd + 20}L${p - dx} ${640 - yEnd + 50}V${660 - (yEnd % 40)}`} strokeOpacity={0.62} />
-            <circle cx={p - dx} cy={660 - (yEnd % 40)} r={3.5} className="fill-current" stroke="none" />
           </g>
         );
       })}
@@ -105,18 +109,15 @@ function TechnologyArtImpl() {
           <g key={`s${k}`}>
             <path d={`M320 ${p}H300`} />
             <path d={`M300 ${p}H${xEnd + 120}L${xEnd + 80} ${p + dy}H${xEnd}`} strokeOpacity={0.62} />
-            <circle cx={xEnd} cy={p + dy} r={3.5} className="fill-current" stroke="none" />
             <path d={`M680 ${p}H700`} />
             <path d={`M700 ${p}H${880 - xEnd}L${920 - xEnd} ${p - dy}H${970 - (xEnd % 50)}`} strokeOpacity={0.62} />
-            <circle cx={970 - (xEnd % 50)} cy={p - dy} r={3.5} className="fill-current" stroke="none" />
           </g>
         );
       })}
-      {/* labels with leaders */}
-      <path d="M426 264H400" className="stroke-ivory" strokeOpacity={0.35} />
-      <Label x={396} y={268} anchor="end" size={10}>CORE 0·3</Label>
-      <Label x={500} y={160} anchor="middle" size={10}>DIE · SCHEMATIC</Label>
-      <Label x={500} y={598} anchor="middle" size={10} opacity={0.5}>BUS · I/O · CACHE</Label>
+      {/* Labels sit in the clear bands inside the die (inner border y=200 to the first core row y=228, and the last core row y=476 to y=500),
+          never over the pins or traces. "DIE · SCHEMATIC" was removed: the caption under the artwork already says it. */}
+      <Label x={500} y={220} anchor="middle" size={10}>CORE 0·3</Label>
+      <Label x={500} y={494} anchor="middle" size={10} opacity={0.6}>BUS · I/O · CACHE</Label>
     </ArtFrame>
   );
 }

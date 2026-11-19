@@ -10,8 +10,8 @@ and accessibility rules below still apply. Typography and components are amended
 |---|---|---|
 | Night ground | `ink-950` Midnight | `#101014` |
 | Night raised surface | `ink-900` | `#1A1A22` |
-| Night atmosphere | `aubergine-900` Deep Aubergine | `#241333` |
-| Accent environment (Scene 7 only) | `plum-700` Royal Plum | `#43205F` |
+| Night atmosphere (also the ground of Scene 7) | `aubergine-900` Deep Aubergine | `#241333` |
+| Reserved accent (not used as a ground) | `plum-700` Royal Plum | `#43205F` |
 | Day ground / surface | `ivory-50` / `ivory-100` | `#F4F0E8` / `#ECE6DA` |
 | Neutral (night / day) | `silver-400` / `silver-700` | `#A7A9B5` / `#5C5E6D` |
 | Material: brass (night / day) | `champagne-400` / `champagne-800` | `#C9A96E` / `#7D6331` |

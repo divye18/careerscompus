@@ -150,14 +150,17 @@ ok('index marks nothing when scrolled back above the stages', (await current()).
 
 // ---------- print is scoped to "Print this sheet"
 if (!mobile) {
-  const headerVis = () => p.evaluate(() => getComputedStyle(document.querySelector('header')).visibility);
+  const headerVis = () => p.evaluate(() => (getComputedStyle(document.querySelector('header')).display === 'none' ? 'hidden' : 'visible'));
   await p.emulateMedia({ media: 'print' });
   ok('printing the page normally is unaffected', (await headerVis()) === 'visible');
   await p.emulateMedia({ media: 'screen' });
   await p.evaluate(() => { window.print = () => {}; });
   await S.getByRole('button', { name: 'Print this sheet' }).click();
   await p.emulateMedia({ media: 'print' });
-  ok('"Print this sheet" prints only the sheet', (await headerVis()) === 'hidden' && (await S.evaluate((e) => getComputedStyle(e).visibility)) === 'visible');
+  ok('"Print this sheet" prints only the sheet', (await headerVis()) === 'hidden' && (await S.evaluate((e) => getComputedStyle(e).display)) !== 'none');
+  // Hidden content that keeps its space prints as blank pages, so the document must be no taller than the sheet.
+  const printGeo = await S.evaluate((e) => ({ top: e.getBoundingClientRect().top + scrollY, sheet: e.offsetHeight, doc: document.documentElement.scrollHeight, vh: innerHeight }));
+  ok('the sheet starts the printout with no blank space around it', printGeo.top < 2 && printGeo.doc <= Math.max(printGeo.sheet, printGeo.vh) + 2, JSON.stringify(printGeo));
   await p.evaluate(() => window.dispatchEvent(new Event('afterprint')));
   ok('the print scope ends after printing', (await headerVis()) === 'visible');
   await p.emulateMedia({ media: 'screen' });

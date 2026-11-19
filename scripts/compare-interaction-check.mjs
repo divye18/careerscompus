@@ -9,7 +9,14 @@ const URL = process.argv[2] || 'http://localhost:3100';
 const MODE = process.argv[3] || 'desktop';
 const mobile = MODE === 'mobile';
 let pass = 0, fail = 0;
-const ok = (name, cond, info = '') => { if (cond) pass++; else fail++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${info ? ' — ' + info : ''}`); };
+let lastStep = '(before the first check)';
+const events = []; // ring buffer of the last page and browser events, printed if the run dies
+const note = (e) => { events.push(`${new Date().toISOString()} ${e}`); if (events.length > 30) events.shift(); };
+const ok = (name, cond, info = '') => { lastStep = name; if (cond) pass++; else fail++; console.log(`${cond ? 'PASS' : 'FAIL'}  ${name}${info ? ' — ' + info : ''}`); };
+// A crash must never end the run silently: print the stack, the last check reached and the last events, then exit 1.
+const die = (kind, e) => { console.error(`FATAL ${kind} after check "${lastStep}" (${pass} passed, ${fail} failed so far)\n${e?.stack || e}\nLast events:\n${events.join('\n')}`); process.exit(1); };
+process.on('uncaughtException', (e) => die('uncaughtException', e));
+process.on('unhandledRejection', (e) => die('unhandledRejection', e));
 
 const data = JSON.parse(fs.readFileSync('src/content/institutions.data.json', 'utf8'));
 const programmeCount = data.institutions.flatMap((i) => i.availableCourses).length;
@@ -18,8 +25,13 @@ const b = await chromium.launch({ channel: 'chrome', headless: false, args: MODE
 const ctx = await b.newContext({ viewport: mobile ? { width: 390, height: 844 } : { width: 1440, height: 900 }, reducedMotion: MODE === 'reduced' ? 'reduce' : 'no-preference', ...(mobile ? { hasTouch: true, isMobile: true, deviceScaleFactor: 2 } : {}) });
 const p = await ctx.newPage();
 const errors = [];
-p.on('pageerror', (e) => errors.push(String(e)));
-p.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
+p.on('pageerror', (e) => { errors.push(String(e)); note(`pageerror ${e}`); });
+p.on('console', (m) => { if (m.type() === 'error') { errors.push(m.text()); note(`console.error ${m.text()}`); } });
+p.on('crash', () => note('PAGE CRASH'));
+p.on('close', () => note('page closed'));
+p.on('requestfailed', (r) => note(`requestfailed ${r.url()} ${r.failure()?.errorText}`));
+p.on('framenavigated', (f) => f === p.mainFrame() && note(`navigated ${f.url()}`));
+b.on('disconnected', () => note('BROWSER DISCONNECTED'));
 await p.goto(URL, { waitUntil: 'networkidle' });
 await p.waitForTimeout(1500);
 

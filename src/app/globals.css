@@ -190,6 +190,22 @@
   }
 }
 
+/* Choosing a career direction on the pinned stage (ExploreTravel.tsx): the room layers fade out while the page travels, then the
+   chosen room fades in. Only while data-travel is set do the layers get a CSS transition and the opacity override, so the per-frame
+   scroll-driven opacity is untouched the rest of the time. */
+#act-hero[data-travel] [data-room-bg],
+#act-hero[data-travel] [data-room] {
+  transition: opacity 220ms ease-out;
+}
+#act-hero[data-travel="out"] [data-room-bg],
+#act-hero[data-travel="out"] [data-room] {
+  opacity: 0 !important;
+}
+#act-hero[data-travel="in"] [data-room-bg],
+#act-hero[data-travel="in"] [data-room] {
+  transition-duration: 320ms;
+}
+
 /* Used by horizontal carousels */
 .hide-scrollbar {
   scrollbar-width: none;
@@ -262,8 +278,10 @@
 
 /* Scene 7: "Print this sheet" prints only the route sheet, on a light ground. Printing the page any other way is unaffected. */
 @media print {
-  body.cc-print-sheet * { visibility: hidden; }
-  body.cc-print-sheet [data-print-sheet], body.cc-print-sheet [data-print-sheet] * { visibility: visible; color: #000 !important; background: transparent !important; border-color: #888 !important; }
-  body.cc-print-sheet [data-print-sheet] { position: absolute; inset: 0 0 auto 0; padding: 0; }
+  /* Removed from layout, not just hidden: hidden content would still take up pages and print them blank. */
+  body.cc-print-sheet *:not([data-print-sheet], [data-print-sheet] *, :has([data-print-sheet])) { display: none !important; }
+  body.cc-print-sheet :has([data-print-sheet]) { position: static !important; height: auto !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; transform: none !important; }
+  body.cc-print-sheet [data-print-sheet], body.cc-print-sheet [data-print-sheet] * { color: #000 !important; background: transparent !important; border-color: #888 !important; }
+  body.cc-print-sheet [data-print-sheet] { position: static !important; margin: 0 !important; padding: 0 !important; }
   body.cc-print-sheet [data-print-sheet] [data-no-print] { display: none !important; }
 }

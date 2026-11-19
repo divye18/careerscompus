@@ -12,7 +12,8 @@ fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const b = await chromium.launch({ channel: 'chrome', headless: false });
 let bad = 0;
-for (const w of [1440, 1280, 768, 390, 375, 360]) {
+// WIDTHS=360 limits a run to the listed widths (comma separated), for repeating one width.
+for (const w of (process.env.WIDTHS || '1440,1280,768,390,375,360').split(',').map(Number)) {
   const h = w < 768 ? 800 : 900;
   const p = await (await b.newContext({ viewport: { width: w, height: h } })).newPage();
   await p.goto(URL, { waitUntil: 'load' });
@@ -24,7 +25,15 @@ for (const w of [1440, 1280, 768, 390, 375, 360]) {
   await p.screenshot({ path: `${OUT}/${w}-empty-kept.jpg`, type: 'jpeg', quality: 72 });
   const ws = p.locator('#studio-workspace');
   const add = async (noun, id) => { await ws.getByRole('button', { name: new RegExp(`Add ${noun}`) }).first().click(); await ws.locator(`button[data-option="${id}"]`).click(); await sleep(120); };
-  const mode = async (n) => { await ws.locator('ul[aria-labelledby="studio-mode"]').getByRole('button', { name: new RegExp(`^${n}`) }).click(); await sleep(100); };
+  const mode = async (n) => {
+    const btn = ws.locator('ul[aria-labelledby="studio-mode"]').getByRole('button', { name: new RegExp(`^${n}`) });
+    try { await btn.click({ timeout: 10000 }); } catch (e) {
+      // say why: where the button was, what covered it, and whether the page was still moving
+      const why = await btn.evaluate((el) => { const r = el.getBoundingClientRect(); const top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return JSON.stringify({ rect: [r.x, r.y, r.width, r.height].map(Math.round), vw: innerWidth, vh: innerHeight, scrollY: Math.round(scrollY), disabled: el.disabled, covered: !(top === el || el.contains(top)), hit: top ? top.tagName + '.' + String(top.className).slice(0, 70) : null }); }).catch((x) => 'no diagnostics: ' + x.message.split('\n')[0]);
+      throw new Error(`mode(${n}) at ${w}px failed: ${e.message.split('\n')[0]} | ${why}`);
+    }
+    await sleep(100);
+  };
   await add('institution', 'iit-madras');
   await add('institution', 'bits-pilani');
   await mode('Programmes');

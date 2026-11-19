@@ -12,9 +12,9 @@ export const color = {
   ink950: '#101014', // Midnight — night ground
   ink900: '#1A1A22', // raised night surface
   ink800: '#24242E', // hover on night surface
-  aubergine: '#241333', // night atmosphere
+  aubergine: '#241333', // night atmosphere; ground of Scene 7
   aubergineGlow: '#2B1840', // centre of the aubergine radial
-  plum: '#43205F', // accent environment (Scene 7 only)
+  plum: '#43205F', // reserved accent; not used as a ground
   ivory: '#F4F0E8', // day ground, text on night
   ivory100: '#ECE6DA', // day surface
   silver: '#A7A9B5', // secondary on night

@@ -1,10 +1,11 @@
 'use client';
 
-import { useRef, useState, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { useMotionValueEvent } from 'framer-motion';
 import { DOMAINS } from '@/content/domains';
 import { useJourney } from '../JourneyContext';
 import { PINNED, activeDomain } from '../choreography';
+import { TRAVEL_HEADING_EVENT, goTo } from '../scroll';
 
 const SCENES = [
   { id: 'act-hero', label: 'Arrival' },
@@ -37,6 +38,14 @@ export const RAIL_NEXT_INDEX = ITEMS.length - 1;
 export function DirectionRail() {
   const { progress } = useJourney();
   const [active, setActive] = useState(0);
+  // While the page travels to a chosen direction, the rail holds on that destination instead of stepping through the rooms passed on the way.
+  const [heading, setHeading] = useState<string | null>(null);
+
+  useEffect(() => {
+    const onHeading = (e: Event) => setHeading((e as CustomEvent<string | null>).detail);
+    window.addEventListener(TRAVEL_HEADING_EVENT, onHeading);
+    return () => window.removeEventListener(TRAVEL_HEADING_EVENT, onHeading);
+  }, []);
 
   useMotionValueEvent(progress, 'change', (p) => {
     const room = activeDomain(p);
@@ -44,7 +53,8 @@ export function DirectionRail() {
     setActive((a) => (a === next ? a : next));
   });
 
-  return <RailNav active={active} className="absolute right-[clamp(10px,1.6vw,26px)] top-1/2 z-20 -translate-y-1/2" />;
+  const held = heading ? ITEMS.findIndex((it) => it.id === heading) : -1;
+  return <RailNav active={held >= 0 ? held : active} className="absolute right-[clamp(10px,1.6vw,26px)] top-1/2 z-20 -translate-y-1/2" />;
 }
 
 /** The rail itself (shared by the pinned stage and Scene 4). Plain anchors; arrow keys move focus. */
@@ -75,6 +85,16 @@ export function RailNav({ active, className }: { active: number; className: stri
             <li key={it.id} className={gap}>
               <a
                 href={`#${it.id}`}
+                // A career direction on the pinned stage is reached by the fade-out/travel/fade-in, keeping the anchor's URL hash.
+                // Any other link, and Ctrl/Cmd/Shift-click, keeps the browser's plain anchor behaviour.
+                onClick={(e) => {
+                  if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                  if (it.id.startsWith('explore-') && document.querySelector('[data-journey="pinned"][data-travel-ready="true"]')) {
+                    e.preventDefault();
+                    goTo(it.id);
+                    window.history.pushState(null, '', `#${it.id}`);
+                  }
+                }}
                 aria-current={on ? 'step' : undefined}
                 className="group flex min-h-[44px] items-center gap-3 outline-none"
               >

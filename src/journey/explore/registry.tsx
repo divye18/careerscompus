@@ -39,7 +39,7 @@ export const ENVS: Record<DomainId, EnvSpec> = {
   technology: {
     Backdrop: TechnologyBackdrop,
     Art: TechnologyArt,
-    ratio: '1000 / 700',
+    ratio: '1000 / 760', // 700 of drawing plus a 60-unit caption band (see TECH_VIEWBOX); the drawing keeps its 38vw scale and position
     // width 40vw → height 28vw
     art: 'left-[30vw] top-[calc(45vh-13.3vw)] w-[38vw]',
     head: 'left-[5vw] top-[16vh] w-[min(23vw,350px)]',

@@ -41,7 +41,7 @@ function Entry({ e, onRemove }: { e: KeptEntry; onRemove: (r: Removed) => void }
         {e.lastVerified && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/85">Last checked {e.lastVerified}</p>}
         <div className="mt-1 flex flex-wrap gap-x-4">
           {e.mode === 'institutions' && (
-            <button type="button" className={action} aria-label={`Back to the atlas: ${name}`} onClick={() => { returnTo('atlas-view'); window.dispatchEvent(new CustomEvent('cc:atlas-open', { detail: e.id })); }}>
+            <button type="button" data-no-print className={action} aria-label={`Back to the atlas: ${name}`} onClick={() => { returnTo('atlas-view'); window.dispatchEvent(new CustomEvent('cc:atlas-open', { detail: e.id })); }}>
               Back to the atlas
             </button>
           )}
