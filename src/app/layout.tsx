@@ -1,5 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { MotionPreferences } from '@/components/MotionPreferences';
+import { Header } from '@/components/layout/Header';
+import { Footer } from '@/components/layout/Footer';
+import { RouteBridge } from '@/components/layout/RouteBridge';
 import { color } from '@/theme/tokens';
 import { IS_PRODUCTION_SITE, SITE_URL } from '@/lib/site';
 import { Inter, Instrument_Serif, JetBrains_Mono, Plus_Jakarta_Sans } from 'next/font/google';
@@ -58,7 +61,18 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${plusJakarta.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable}`}>
       <body className={`font-sans antialiased bg-background text-foreground`}>
-        <MotionPreferences>{children}</MotionPreferences>
+        <MotionPreferences>
+          <a
+            href="#main"
+            className="sr-only rounded-atlas bg-ivory px-4 py-3 text-sm font-semibold text-ink-950 outline-none focus-visible:not-sr-only focus-visible:fixed focus-visible:px-4 focus-visible:py-3 focus-visible:left-3 focus-visible:top-3 focus-visible:z-[70] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan"
+          >
+            Skip to main content
+          </a>
+          <RouteBridge />
+          <Header />
+          {children}
+          <Footer />
+        </MotionPreferences>
       </body>
     </html>
   );

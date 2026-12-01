@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { usePathname } from 'next/navigation';
 import { RAIL_COMPARE_INDEX, RAIL_COURSES_INDEX, RAIL_NEXT_INDEX, RAIL_UNIVERSITIES_INDEX, RailNav } from './DirectionRail';
 
 /**
@@ -10,7 +11,9 @@ import { RAIL_COMPARE_INDEX, RAIL_COURSES_INDEX, RAIL_NEXT_INDEX, RAIL_UNIVERSIT
  * Drop it as the last child of a `relative` wrapper around those scenes. Desktop only (phones have no rail).
  */
 export function SceneRailLane() {
-  const [active, setActive] = useState(RAIL_COURSES_INDEX);
+  // Each scene page opens on its own first stop: Courses on /courses, the university atlas on /universities.
+  const pathname = usePathname();
+  const [active, setActive] = useState(pathname === '/universities' ? RAIL_UNIVERSITIES_INDEX : RAIL_COURSES_INDEX);
 
   useEffect(() => {
     const map: [string, number][] = [

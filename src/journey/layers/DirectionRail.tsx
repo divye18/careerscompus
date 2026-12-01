@@ -5,7 +5,9 @@ import { useMotionValueEvent } from 'framer-motion';
 import { DOMAINS } from '@/content/domains';
 import { useJourney } from '../JourneyContext';
 import { PINNED, activeDomain } from '../choreography';
-import { TRAVEL_HEADING_EVENT, goTo } from '../scroll';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+import { TRAVEL_HEADING_EVENT, goTo, pageFor } from '../scroll';
 
 const SCENES = [
   { id: 'act-hero', label: 'Arrival' },
@@ -57,9 +59,11 @@ export function DirectionRail() {
   return <RailNav active={held >= 0 ? held : active} className="absolute right-[clamp(10px,1.6vw,26px)] top-1/2 z-20 -translate-y-1/2" />;
 }
 
-/** The rail itself (shared by the pinned stage and Scene 4). Plain anchors; arrow keys move focus. */
+/** The rail itself (shared by the pinned stage and the scene pages). Links to each stop's page and section; arrow keys move focus. */
 export function RailNav({ active, className }: { active: number; className: string }) {
   const nav = useRef<HTMLElement>(null);
+  // a stop on this page is a plain in-page anchor; one on another page links to that page and section
+  const here = usePathname();
 
   const onKeyDown = (e: KeyboardEvent<HTMLElement>) => {
     if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
@@ -83,8 +87,8 @@ export function RailNav({ active, className }: { active: number; className: stri
           const gap = i === SCENES.length ? 'mt-2 border-t border-ivory/15 pt-1' : '';
           return (
             <li key={it.id} className={gap}>
-              <a
-                href={`#${it.id}`}
+              <Link
+                href={pageFor(it.id) === here ? `#${it.id}` : `${pageFor(it.id)}#${it.id}`}
                 // A career direction on the pinned stage is reached by the fade-out/travel/fade-in, keeping the anchor's URL hash.
                 // Any other link, and Ctrl/Cmd/Shift-click, keeps the browser's plain anchor behaviour.
                 onClick={(e) => {
@@ -114,7 +118,7 @@ export function RailNav({ active, className }: { active: number; className: stri
                   }`}
                   style={!on && it.hue ? { borderColor: it.hue } : undefined}
                 />
-              </a>
+              </Link>
             </li>
           );
         })}

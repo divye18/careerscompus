@@ -4,7 +4,7 @@
  * Usage: node scripts/courses-interaction-check.mjs [url] [mode: desktop|mobile|reduced|nowebgl]
  */
 import { chromium } from 'playwright-core';
-const URL = process.argv[2] || 'http://localhost:3100';
+const URL = process.argv[2] || 'http://localhost:3100/courses';
 const MODE = process.argv[3] || 'desktop';
 const mobile = MODE === 'mobile';
 const b = await chromium.launch({ channel: 'chrome', headless: false, args: MODE === 'nowebgl' ? ['--disable-webgl', '--disable-webgl2', '--disable-3d-apis'] : [] });

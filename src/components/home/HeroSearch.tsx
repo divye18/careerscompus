@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useRef, useState } from 'react';
 import { Search, X } from 'lucide-react';
+import { goTo } from '@/journey/scroll';
 
 /**
  * Hero search — PREVIEW ONLY.
@@ -44,11 +45,9 @@ const SAMPLE_ENTRIES: SampleEntry[] = [
 
 const QUICK_TAGS = ['B.Tech Computer Science', 'MBBS', 'MBA', 'Data Science', 'IIT Delhi'];
 
+/** Courses and Universities are their own pages now; goTo moves there, or scrolls when the section is on this page. */
 function scrollToSection(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  goTo(id);
 }
 
 export function HeroSearch() {

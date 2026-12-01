@@ -5,7 +5,7 @@
  */
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-const URL = process.argv[2] || 'http://localhost:3100';
+const URL = process.argv[2] || 'http://localhost:3100/universities';
 const MODE = process.argv[3] || 'desktop';
 const mobile = MODE === 'mobile';
 let pass = 0, fail = 0;
@@ -220,7 +220,9 @@ ok('unlike programmes are flagged, not hidden', /different kinds of programme/.t
 r = await row('tuition');
 ok('programme fees stay Not available rather than empty or zero', /not verified/i.test(r.text + (await ws.innerText())));
 
-// ---- Scene 4 → comparison
+// ---- Scene 4 → comparison (Scene 4 is its own page, /courses; the selection travels in sessionStorage)
+await p.goto(`${new globalThis.URL(URL).origin}/courses`, { waitUntil: 'networkidle' });
+await p.waitForTimeout(1500);
 await p.evaluate(() => document.getElementById('pw-direction').scrollIntoView({ block: 'start', behavior: 'instant' }));
 await p.waitForTimeout(250);
 const sc4 = p.locator('#act-courses');
@@ -232,7 +234,10 @@ await p.waitForTimeout(mobile ? 1000 : 250);
 await sc4.getByRole('button', { name: /Add course to comparison: BCA/ }).click();
 await p.waitForTimeout(150);
 await sc4.getByRole('button', { name: /Open comparison \(1\/3\)/ }).click();
+await p.waitForURL(/\/universities/, { timeout: 15000 });
+await p.waitForSelector('#studio-workspace', { timeout: 15000 });
 await p.waitForTimeout(mobile || MODE !== 'reduced' ? 1500 : 400);
+ok('Open comparison from Courses moves to the Universities page', new globalThis.URL(p.url()).pathname === '/universities');
 ok('a course from Scene 4 arrives in the course comparison', (await modeBtn('Courses').getAttribute('aria-pressed')) === 'true' && /BCA/.test(await ws.innerText()));
 await add('course', 'technology-b-tech-b-e');
 const cRows = await rows();

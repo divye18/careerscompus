@@ -7,6 +7,7 @@ import { DOMAINS } from '@/content/domains';
 import { focusRing } from '../compare/AddToCompare';
 import { compareActions } from '../compare/compareStore';
 import { StatusLabel } from '../StatusLabel';
+import { deliver } from '../scroll';
 import { returnTo } from './returnTo';
 import { StageHeading } from './StageHeading';
 
@@ -41,7 +42,7 @@ function Entry({ e, onRemove }: { e: KeptEntry; onRemove: (r: Removed) => void }
         {e.lastVerified && <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.12em] text-ivory/85">Last checked {e.lastVerified}</p>}
         <div className="mt-1 flex flex-wrap gap-x-4">
           {e.mode === 'institutions' && (
-            <button type="button" data-no-print className={action} aria-label={`Back to the atlas: ${name}`} onClick={() => { returnTo('atlas-view'); window.dispatchEvent(new CustomEvent('cc:atlas-open', { detail: e.id })); }}>
+            <button type="button" data-no-print className={action} aria-label={`Back to the atlas: ${name}`} onClick={() => { returnTo('atlas-view'); deliver('cc:atlas-open', e.id); }}>
               Back to the atlas
             </button>
           )}
@@ -51,7 +52,7 @@ function Entry({ e, onRemove }: { e: KeptEntry; onRemove: (r: Removed) => void }
             </button>
           )}
           {e.mode === 'courses' && (
-            <button type="button" className={action} aria-label={`Back to pathways: ${name}`} onClick={() => { returnTo('act-courses'); window.dispatchEvent(new CustomEvent('cc:pathway-domain', { detail: e.domain })); }}>
+            <button type="button" className={action} aria-label={`Back to pathways: ${name}`} onClick={() => { returnTo('act-courses'); deliver('cc:pathway-domain', e.domain); }}>
               Back to pathways
             </button>
           )}

@@ -1,15 +1,15 @@
 import Link from 'next/link';
 
-// Only the homepage exists. Every link jumps to a real, finished homepage section. Pages that do not exist yet are
-// plain text marked "coming soon", never a link, and nothing points at sections that are hidden or unfinished.
+// Every link goes to a real page or a finished homepage section. Pages that do not exist yet are plain text marked
+// "coming soon", never a link, and nothing points at sections that are hidden or unfinished.
 interface FooterItem { label: string; href?: string }
 
 const QUICK_LINKS: FooterItem[] = [
   { label: 'Home', href: '/' },
-  { label: 'Courses', href: '/#act-courses' },
-  { label: 'Universities', href: '/#act-universities' },
   { label: 'Careers', href: '/#act-discovery' },
-  { label: 'Counselling', href: '/#act-guidance' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Universities', href: '/universities' },
+  { label: 'Enquire', href: '/contact' },
 ];
 
 const LEGAL: FooterItem[] = [{ label: 'Privacy Policy' }, { label: 'Terms of Service' }];
@@ -70,7 +70,11 @@ export function Footer() {
           <div>
             <h3 className="text-ivory font-mono text-xs font-normal uppercase tracking-[0.16em] mb-6">Contact</h3>
             <p className="text-sm leading-relaxed">
-              Contact details will be published when CareersCompus launches. This site is an early preview.
+              Questions about courses, universities or admissions?{' '}
+              <Link href="/contact" className="text-ivory underline underline-offset-4 hover:text-champagne">
+                Send an enquiry
+              </Link>
+              .
             </p>
           </div>
 

@@ -16,7 +16,7 @@ import {
 import type { DomainId } from '@/theme/tokens';
 import type { VerificationStatus } from '@/content/verification';
 import { Figures } from '../Figures';
-import { goTo } from '../scroll';
+import { deliver, goTo, takePending } from '../scroll';
 import { StatusLabel, StatusLegend } from '../StatusLabel';
 import { AddToCompare, CompareProgrammeToggle } from '../compare/AddToCompare';
 import { AtlasIntro } from './AtlasIntro';
@@ -174,8 +174,8 @@ function InfoPanel({ s, dispatch, visibleCount, regionCount }: { s: State; dispa
                     type="button"
                     title="See pathways in this domain"
                     onClick={() => {
-                      window.dispatchEvent(new CustomEvent('cc:pathway-domain', { detail: d }));
                       goTo('act-courses');
+                      deliver('cc:pathway-domain', d);
                     }}
                     className={`min-h-[44px] rounded border border-ivory/25 px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-wider text-ivory/90 hover:border-ivory/60 ${focusRing}`}
                   >
@@ -252,12 +252,22 @@ export function UniversityAtlas() {
 
   // Arriving from the Comparison Studio ("Atlas"): open that institution's panel here.
   useEffect(() => {
-    const h = (e: Event) => {
-      const inst = INSTITUTIONS.find((i) => i.id === (e as CustomEvent<string>).detail);
+    const open = (id: unknown) => {
+      const inst = INSTITUTIONS.find((i) => i.id === id);
       if (inst) dispatch({ t: 'open', v: inst });
     };
+    const h = (e: Event) => {
+      takePending('cc:atlas-open');
+      open((e as CustomEvent<string>).detail);
+    };
     window.addEventListener('cc:atlas-open', h);
-    return () => window.removeEventListener('cc:atlas-open', h);
+    // sent from another page just before this one mounted
+    const waiting = takePending<string>('cc:atlas-open');
+    const t = waiting ? window.setTimeout(() => open(waiting), 0) : 0;
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('cc:atlas-open', h);
+    };
   }, []);
 
   // Stacked layout: bring the information panel into view after choosing an institution (user action only, native scroll).

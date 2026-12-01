@@ -17,7 +17,7 @@ import {
   type LedgerView,
 } from '@/content/comparison';
 import { INSTITUTIONS } from '@/content/institutions';
-import { goTo } from '../scroll';
+import { deliver, goTo } from '../scroll';
 import { StatusLabel } from '../StatusLabel';
 import { focusRing, secondaryBtn } from './AddToCompare';
 import { compareActions, useCompare } from './compareStore';
@@ -211,7 +211,7 @@ export function ComparisonStudio() {
 
   const openOnAtlas = (id: string) => {
     goTo('atlas-view');
-    window.dispatchEvent(new CustomEvent('cc:atlas-open', { detail: id }));
+    deliver('cc:atlas-open', id);
   };
 
   const status =

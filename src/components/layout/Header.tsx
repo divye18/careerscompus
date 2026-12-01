@@ -2,23 +2,24 @@
 
 import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Search, Menu, X } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const NAV_LINKS = [
-  // Only the homepage exists so far, so nav items jump to homepage sections.
-  { label: 'Courses', href: '/#act-courses' },
-  { label: 'Universities', href: '/#act-universities' },
+  // Careers are the seven directions of the homepage journey; Courses and Universities are their own pages.
   { label: 'Careers', href: '/#act-discovery' },
+  { label: 'Courses', href: '/courses' },
+  { label: 'Universities', href: '/universities' },
 ];
 
-const NAV_IDS = NAV_LINKS.map((l) => l.href.split('#')[1]);
+const NAV_IDS = ['act-discovery'] as const;
 
-function jumpTo(id: string) {
-  const el = document.getElementById(id);
-  if (!el) return;
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+/** Whether a nav link is the current place: its page, or (for Careers) its homepage section. */
+function isCurrent(href: string, pathname: string, activeId: string | null): boolean {
+  const [path, hash] = href.split('#');
+  if (hash) return pathname === path && activeId === hash;
+  return pathname === path || pathname.startsWith(`${path}/`);
 }
 
 function focusHeroSearch() {
@@ -30,7 +31,7 @@ function focusHeroSearch() {
  * The section nearest the middle of the viewport, among the ones the nav points at. Observed with one band across the
  * viewport middle, so React state changes only when the reader crosses into another section.
  */
-function useActiveSection(ids: readonly string[]): string | null {
+function useActiveSection(ids: readonly string[], pathname: string): string | null {
   const [active, setActive] = useState<string | null>(null);
   useEffect(() => {
     const inBand = new Set<string>();
@@ -50,7 +51,8 @@ function useActiveSection(ids: readonly string[]): string | null {
     // the journey swaps presenters after hydration, so look again once
     const t = window.setTimeout(observe, 800);
     return () => { window.clearTimeout(t); io.disconnect(); };
-  }, [ids]);
+    // each page has its own sections, so observe again after a page change
+  }, [ids, pathname]);
   return active;
 }
 
@@ -61,7 +63,7 @@ type Theme = 'night' | 'day';
  * Sections declare `data-header-theme="night"`; anywhere else is day. React state only changes when a
  * boundary is crossed.
  */
-function useHeaderTheme(): Theme {
+function useHeaderTheme(pathname: string): Theme {
   const [theme, setTheme] = useState<Theme>('night');
   useEffect(() => {
     // IntersectionObserver watches a 1px strip through the middle of the header. Unlike measuring
@@ -106,7 +108,8 @@ function useHeaderTheme(): Theme {
       mo.disconnect();
       io?.disconnect();
     };
-  }, []);
+    // each page brings its own grounds, so observe again after a page change
+  }, [pathname]);
   return theme;
 }
 
@@ -144,8 +147,9 @@ export function Header() {
       opener?.focus({ preventScroll: true });
     };
   }, [isMobileMenuOpen]);
-  const theme = useHeaderTheme();
-  const activeId = useActiveSection(NAV_IDS);
+  const pathname = usePathname();
+  const theme = useHeaderTheme(pathname);
+  const activeId = useActiveSection(NAV_IDS, pathname);
   const night = theme === 'night';
 
   // text / surface classes per environment (tokens only)
@@ -169,26 +173,28 @@ export function Header() {
           </Link>
 
           <nav aria-label="Primary" className="hidden lg:flex items-center gap-8">
-            {LINK_LIST(NAV_LINKS, link, focus, activeId, night)}
+            {LINK_LIST(NAV_LINKS, link, focus, pathname, activeId, night)}
           </nav>
 
           <div className="flex items-center gap-2 sm:gap-3">
-            <button
-              type="button"
-              onClick={focusHeroSearch}
-              aria-label="Search"
-              className={`hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-atlas-sm outline-none transition-colors focus-visible:outline-2 focus-visible:outline-solid ${focus} ${link}`}
-            >
-              <Search className="w-5 h-5" />
-            </button>
+            {pathname === '/' && (
+              <button
+                type="button"
+                onClick={focusHeroSearch}
+                aria-label="Search"
+                className={`hidden sm:inline-flex h-11 w-11 items-center justify-center rounded-atlas-sm outline-none transition-colors focus-visible:outline-2 focus-visible:outline-solid ${focus} ${link}`}
+              >
+                <Search className="w-5 h-5" />
+              </button>
+            )}
 
-            <button
-              type="button"
-              onClick={() => jumpTo('act-guidance')}
+            <Link
+              href="/contact"
+              aria-current={pathname === '/contact' ? 'page' : undefined}
               className={`hidden sm:inline-flex min-h-[44px] items-center justify-center rounded-atlas px-5 text-sm font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 ${focus} ${cta}`}
             >
-              About guidance
-            </button>
+              Enquire
+            </Link>
 
             <button
               ref={menuButton}
@@ -237,7 +243,7 @@ export function Header() {
                     <Link
                       href={l.href}
                       onClick={() => setIsMobileMenuOpen(false)}
-                      aria-current={activeId && l.href.endsWith('#' + activeId) ? 'location' : undefined}
+                      aria-current={isCurrent(l.href, pathname, activeId) ? 'location' : undefined}
                       className="block min-h-[56px] py-3 font-atlas text-[32px] leading-none text-ivory border-b border-ivory/10 outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-cyan"
                     >
                       {l.label}
@@ -246,15 +252,13 @@ export function Header() {
                 ))}
               </nav>
               <div className="mt-auto pt-8">
-                <button
-                  className="w-full min-h-[52px] rounded-atlas bg-ivory text-ink-950 font-semibold text-lg hover:bg-ivory-100 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cyan"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    setTimeout(() => jumpTo('act-guidance'), 250);
-                  }}
+                <Link
+                  href="/contact"
+                  className="flex w-full min-h-[52px] items-center justify-center rounded-atlas bg-ivory text-ink-950 font-semibold text-lg hover:bg-ivory-100 transition-colors outline-none focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-offset-2 focus-visible:outline-cyan"
+                  onClick={() => setIsMobileMenuOpen(false)}
                 >
-                  About guidance
-                </button>
+                  Enquire
+                </Link>
               </div>
             </div>
           </motion.div>
@@ -264,9 +268,9 @@ export function Header() {
   );
 }
 
-function LINK_LIST(links: typeof NAV_LINKS, link: string, focus: string, activeId: string | null, night: boolean) {
+function LINK_LIST(links: typeof NAV_LINKS, link: string, focus: string, pathname: string, activeId: string | null, night: boolean) {
   return links.map((l) => {
-    const current = l.href.endsWith('#' + activeId);
+    const current = isCurrent(l.href, pathname, activeId);
     return (
       <Link
         key={l.label}

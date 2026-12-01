@@ -6,7 +6,7 @@ import { DOMAINS } from '@/content/domains';
 import type { DomainId } from '@/theme/tokens';
 import { COURSES, ENTRANCE_PLACEHOLDER, LEVELS, PATHWAY_DISCLAIMER, coursesFor, type Course, type LevelId } from '@/content/pathways';
 import { DomainGlyph } from '../DomainGlyph';
-import { goTo } from '../scroll';
+import { goTo, takePending } from '../scroll';
 import { Figures } from '../Figures';
 import { StatusLabel, StatusLegend } from '../StatusLabel';
 import { AddToCompare } from '../compare/AddToCompare';
@@ -125,12 +125,22 @@ export function CoursesPathway() {
 
   // Arriving from the University atlas ("See pathways in this domain"): pick that direction here.
   useEffect(() => {
+    const pick = (id: unknown) => {
+      const d = DOMAINS.find((x) => x.id === id);
+      if (d) dispatch({ t: 'domain', v: d.id, set: true });
+    };
     const h = (e: Event) => {
-      const id = (e as CustomEvent<DomainId>).detail;
-      if (DOMAINS.some((d) => d.id === id)) dispatch({ t: 'domain', v: id, set: true });
+      takePending('cc:pathway-domain');
+      pick((e as CustomEvent<DomainId>).detail);
     };
     window.addEventListener('cc:pathway-domain', h);
-    return () => window.removeEventListener('cc:pathway-domain', h);
+    // sent from another page just before this one mounted
+    const waiting = takePending<DomainId>('cc:pathway-domain');
+    const t = waiting ? window.setTimeout(() => pick(waiting), 0) : 0;
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener('cc:pathway-domain', h);
+    };
   }, []);
 
   const domain = DOMAINS.find((d) => d.id === sel.domain) ?? null;

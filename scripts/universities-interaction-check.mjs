@@ -5,7 +5,7 @@
  */
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
-const URL = process.argv[2] || 'http://localhost:3100';
+const URL = process.argv[2] || 'http://localhost:3100/universities';
 const MODE = process.argv[3] || 'desktop';
 const mobile = MODE === 'mobile';
 let pass = 0, fail = 0;

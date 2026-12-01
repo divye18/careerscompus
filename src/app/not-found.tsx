@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 const link =
   'inline-flex min-h-[44px] items-center justify-center rounded-atlas px-5 text-sm font-semibold transition-colors outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan';
 
-/** Only the homepage exists so far, so every way out of this page leads to one of its real sections. */
+/** Every way out of this page leads to a real page. */
 export default function NotFound() {
   return (
     <main className="flex min-h-[100svh] flex-col justify-center bg-ink-950 px-5 py-16 text-ivory sm:px-12 lg:px-24">
@@ -23,10 +23,10 @@ export default function NotFound() {
         <Link href="/" className={`${link} bg-ivory text-ink-950 hover:bg-ivory-100`}>
           Back to the start
         </Link>
-        <Link href="/#act-courses" className={`${link} border border-ivory/30 text-ivory hover:border-ivory/60`}>
+        <Link href="/courses" className={`${link} border border-ivory/30 text-ivory hover:border-ivory/60`}>
           Course pathways
         </Link>
-        <Link href="/#act-universities" className={`${link} border border-ivory/30 text-ivory hover:border-ivory/60`}>
+        <Link href="/universities" className={`${link} border border-ivory/30 text-ivory hover:border-ivory/60`}>
           University atlas
         </Link>
       </div>
