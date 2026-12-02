@@ -1,4 +1,4 @@
-# Institution data verification (2026-11-06) 
+# Institution data verification (2026-12-01) 
 
 Every kept claim matched a pattern on the live official page; quotes are exact, word-bounded excerpts. Anything not listed as verified is shown to students as unavailable, with its recorded reason.
 
@@ -21,8 +21,15 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | BHU Varanasi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | AIIMS Bhopal | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domain medicine(pattern not found); courses(not yet verified) |
 | Anna University | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Amity Noida | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Chandigarh University | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Symbiosis | kept | unavailable: established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Christ University | kept | unavailable: established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| SRM | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Osmania University | kept | unavailable: type(no evidence recorded); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| SPPU Pune | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 
-Kept: 17 of 17
+Kept: 24 of 24
 
 ## Programme match log
 

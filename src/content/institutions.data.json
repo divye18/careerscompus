@@ -1,7 +1,7 @@
 {
  "generatedBy": "scripts/verify-institutions.mjs",
  "evidenceSchema": 2,
- "lastVerified": "2026-11-06",
+ "lastVerified": "2026-12-01",
  "institutions": [
   {
    "id": "iit-delhi",
@@ -85,7 +85,7 @@
      "quote": "GATE/JAM JEE (Advanced) Foreign Nationals International Ph.D. and PG Programmes admission MBA Admission Joint PhD Announcements UG Admissions For Students Prospective Students Why IIT Delhi Academic"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "availableCourses": {
@@ -142,7 +142,7 @@
      "quote": "make old antibiotics work again A DNA-based strategy from researchers of Indian 25 Mar 2026 Indian Institute of Technology Bombay study finds why our current methods of testing hydrogen-ready metals are inaccurate"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "availableCourses": {
@@ -263,7 +263,7 @@
      "quote": "Visit the M Tech Admissions website MBA: Duration – 2 Years The Master of Business Administration (MBA) programme is a two-year, full-time, seven quarter program aimed at training graduates to become capable managers."
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "establishedYear": {
@@ -319,7 +319,7 @@
      "quote": "Indian Institute of Technology Kanpur | IIT Kanpur Set your preference Reset All Font Scaling Reset - Default + Page Scaling"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -411,7 +411,7 @@
      "quote": "Candidates who qualify for admission through IIT-JEE can apply for admission in afour-year B.Tech (Bachelor of Technology) degree, a five-year B.Arch degree, a five-year Dual Degree (Integrated Bachelor & Master of Technology) or a five-year integrated M.Sc (Master of Sciences) at IIT Kharagpur."
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "establishedYear": {
@@ -467,7 +467,7 @@
      "quote": "Indian Institute of Technology Guwahati : भारतीय प्रौद्योगिकी संस्थान गुवाहाटी Welcome to IIT Guwahati IIT Guwahati is ranked"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -557,7 +557,7 @@
      "quote": "Programmes Under-graduate (UG) Programmes Bachelor of Science (Research) Bachelor of Technology Post-graduate (PG) Course Programmes M.Tech. and M.Des. M.Mgt. M.Tech through CFTI Mode Joint M. Tech in Semiconductor Technology 1 Year M. Engg."
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -606,7 +606,7 @@
      "quote": "Established in 1922 as a unitary, teaching and residential University by the Act of the then Central Legislative"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -666,7 +666,7 @@
      "quote": "Select Theme:- Default Theme Intranet Access @gsuite.aiims.edu Skip to main Screen Reader Access हिन्दी - New - AIIMS Video Consults12 अखिल भारतीय आयुर्विज्ञान संस्थान, नई दिल्ली All India Institute Of Medical Sciences, New Delhi OPD Appointment AIIMS Dashboard ORBO Donor Pledge Form Swasth Nari, Sashakt Parivar"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "establishedYear": {
@@ -740,7 +740,7 @@
      "quote": "Architecture Master of Building Engineering and Management Master of Design Master of Planning Under-graduate Programs Bachelor of Architecture Bachelor of Planning Dual Degree Programs Integrated Master of Planning Fees and Payments Short Term Courses @"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "establishedYear": {
@@ -843,7 +843,7 @@
      "quote": "1-Year LL.M. The one-year LL.M. programme provides a unique blend of core and elective courses, allowing"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {
     "establishedYear": "Two official pages give different years (1986 and 1988), so we show neither."
    },
@@ -919,7 +919,7 @@
      "quote": "Two Years Postgraduate Programme (PGP) in Management at IIMA Home Menu Academics Academics Ph.D. View All Programme Overview Admissions"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -1020,7 +1020,7 @@
      "quote": "Instrumentation) B.E.(Manufacturing Engineering) B.E.(Mechanical) BE Pharmaceutical Engineering B.Pharm.(Pharmacy) M.Sc.(Biological Sciences) M.Sc.(Chemistry) B.E. Environmental and Sustainability Engg."
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {
     "establishedYear": "The official page dates its deemed-university notification to 1964, which is not stated as its founding year."
    },
@@ -1093,10 +1093,10 @@
     {
      "field": "course:vit-vellore--b-tech",
      "url": "https://vit.ac.in/all-courses/ug",
-     "quote": "VIT UG Courses 2026-27: B.Tech, B.Des, B.Arch, B.Sc, BBA Skip to content Announcements VITEEE 2027 - Apply Now MBA-2027"
+     "quote": "VIT UG Courses 2026-27: B.Tech, B.Des, B.Arch, B.Sc, BBA Skip to content Announcements VITEEE 2027 - Apply Now VITMEE 2027"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -1140,7 +1140,7 @@
      "quote": "official website reachable"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -1192,7 +1192,7 @@
      "quote": "official website reachable"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {},
    "gaps": {
     "institutionType": {
@@ -1244,7 +1244,7 @@
      "quote": "official website reachable"
     }
    ],
-   "lastVerified": "2026-11-06",
+   "lastVerified": "2026-12-01",
    "notes": {
     "establishedYear": "The 1794 date on its homepage describes its oldest technical institution, not the university's own founding."
    },
@@ -1256,6 +1256,373 @@
     "establishedYear": {
      "category": "source-ambiguous",
      "detail": "The 1794 date on its homepage describes its oldest technical institution, not the university's own founding."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "amity-university-noida",
+   "name": "Amity University Noida",
+   "shortName": "Amity Noida",
+   "slug": "amity-university-noida",
+   "city": "Noida",
+   "state": "Uttar Pradesh",
+   "country": "India",
+   "officialWebsite": "https://www.amity.edu/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.amity.edu/",
+     "quote": "18th July 2025 Amity Universe About Universe Careers Contact Login Higher Education India Amity University Noida Amity University Lucknow Amity University Jaipur Amity University Gurgaon Amity University"
+    },
+    {
+     "field": "city",
+     "url": "https://www.amity.edu/",
+     "quote": "18th July 2025 Amity Universe About Universe Careers Contact Login Higher Education India Amity University Noida Amity University Lucknow Amity University Jaipur Amity University Gurgaon Amity University"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.amity.edu/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "chandigarh-university",
+   "name": "Chandigarh University",
+   "shortName": "Chandigarh University",
+   "slug": "chandigarh-university",
+   "city": "Mohali",
+   "state": "Punjab",
+   "country": "India",
+   "officialWebsite": "https://www.cuchd.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.cuchd.in/",
+     "quote": "Best Private University in Punjab, North India (India) - Chandigarh University Admission Helpline (Free) 1800121288800 Apply Now Campuses Punjab Campus Uttar Pradesh Campus"
+    },
+    {
+     "field": "city",
+     "url": "https://www.cuchd.in/",
+     "quote": "University Apply Now View Campus Tour Get in Touch Address: NH-05 Chandigarh-Ludhiana Highway, Mohali, Punjab (INDIA) Student Helpline No: 1800 257 1800 Toll Free: 1800 1212 88800 Email: admissions@cumail.in Apply Here CU Admissions CU Education Loan How to Apply?"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.cuchd.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "symbiosis-international",
+   "name": "Symbiosis International (Deemed University)",
+   "shortName": "Symbiosis",
+   "slug": "symbiosis-international",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "country": "India",
+   "officialWebsite": "https://www.siu.edu.in/",
+   "institutionType": "deemed",
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.siu.edu.in/",
+     "quote": "Symbiosis International (Deemed University) | India's Leading University For Undergraduate & Post Graduate Programs About Us Overview"
+    },
+    {
+     "field": "city",
+     "url": "https://www.siu.edu.in/",
+     "quote": "be held on Saturday, 21st November 2026 at 11:00 a.m. at the University Campus, Hill Top, Lavale, Pune."
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.siu.edu.in/",
+     "quote": "official website reachable"
+    },
+    {
+     "field": "institutionType",
+     "url": "https://www.siu.edu.in/",
+     "quote": "Symbiosis International (Deemed University) | India's Leading University For Undergraduate & Post Graduate Programs About Us Overview"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "christ-university",
+   "name": "CHRIST (Deemed to be University)",
+   "shortName": "Christ University",
+   "slug": "christ-university",
+   "city": "Bengaluru",
+   "state": "Karnataka",
+   "country": "India",
+   "officialWebsite": "https://christuniversity.in/",
+   "institutionType": "deemed",
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://christuniversity.in/",
+     "quote": "CHRIST (Deemed to be University) CHRIST (Deemed to be University) | Central Campus CHRIST (Deemed to be University) | Central"
+    },
+    {
+     "field": "city",
+     "url": "https://christuniversity.in/",
+     "quote": "Academics Admission Examination CHRIST (Deemed to be University) Dharmaram College Post, Hosur Road, Bengaluru - 560029, Karnataka, India Tel: +91 80 4012 9100 / 9600 Fax: +91 80 4012 9000 Email: mail"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://christuniversity.in/",
+     "quote": "official website reachable"
+    },
+    {
+     "field": "institutionType",
+     "url": "https://christuniversity.in/",
+     "quote": "CHRIST (Deemed to be University) CHRIST (Deemed to be University) | Central Campus CHRIST (Deemed to be University) | Central"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "srm-ist",
+   "name": "SRM Institute of Science and Technology",
+   "shortName": "SRM",
+   "slug": "srm-ist",
+   "city": "Kattankulathur",
+   "state": "Tamil Nadu",
+   "country": "India",
+   "officialWebsite": "https://www.srmist.edu.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.srmist.edu.in/",
+     "quote": "Hotel and Catering Management UG 2027 Apply | Hotel and Catering Management PG 2027 Apply SRM Institute of Science and Technology - One of India's Best Ranked Universities Top Quality and Learning Experience 0 Established"
+    },
+    {
+     "field": "city",
+     "url": "https://www.srmist.edu.in/",
+     "quote": "Skip to content Students Faculty &#038; Staff Parents Visitors Alumni Examinations Campuses Kattankulathur – Chennai Ramapuram – Chennai Vadapalani – Chennai Tiruchirappalli Delhi – NCR Baburayanpettai"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.srmist.edu.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "osmania-university",
+   "name": "Osmania University",
+   "shortName": "Osmania University",
+   "slug": "osmania-university",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "country": "India",
+   "officialWebsite": "https://www.osmania.ac.in/",
+   "institutionType": null,
+   "establishedYear": 1917,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.osmania.ac.in/",
+     "quote": "Osmania University Home About Us Overview Act and Statutes Institutional Development Plan Accreditation/Ranking Status University Profile Annual Reports Institutional Distinctiveness Imp."
+    },
+    {
+     "field": "city",
+     "url": "https://www.osmania.ac.in/",
+     "quote": "University & Miles Education,Organized by University College of Commerce & Business Management, Osmania University, Hyderabad, in collaboration with Miles Education, powered by CAiRA."
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.osmania.ac.in/",
+     "quote": "official website reachable"
+    },
+    {
+     "field": "establishedYear",
+     "url": "https://www.osmania.ac.in/",
+     "quote": "Read More Examination Results Academic Information UGC HRDC Alumni Association Statistical Cell About University Osmania University, established in 1917, is the seventh oldest in India, the third oldest in south India and the first to be established in the erstwhile princely State of Hyderabad."
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "sppu-pune",
+   "name": "Savitribai Phule Pune University",
+   "shortName": "SPPU Pune",
+   "slug": "sppu-pune",
+   "city": "Pune",
+   "state": "Maharashtra",
+   "country": "India",
+   "officialWebsite": "https://www.unipune.ac.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.unipune.ac.in/",
+     "quote": "Savitribai Phule Pune University, One of the Premier Universities in India - Official Website."
+    },
+    {
+     "field": "city",
+     "url": "https://www.unipune.ac.in/",
+     "quote": "Savitribai Phule Pune University, One of the Premier Universities in India - Official Website."
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.unipune.ac.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-01",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
     },
     "academicDomains": {
      "category": "not-recorded",

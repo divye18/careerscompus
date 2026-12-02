@@ -1,4 +1,4 @@
-# Institution data verification (2026-11-06) (DRY RUN: nothing in src/ was changed)
+# Institution data verification (2026-12-01) 
 
 Every kept claim matched a pattern on the live official page; quotes are exact, word-bounded excerpts. Anything not listed as verified is shown to students as unavailable, with its recorded reason.
 
@@ -21,8 +21,15 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | BHU Varanasi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | AIIMS Bhopal | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domain medicine(pattern not found); courses(not yet verified) |
 | Anna University | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Amity Noida | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Chandigarh University | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Symbiosis | kept | unavailable: established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Christ University | kept | unavailable: established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| SRM | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Osmania University | kept | unavailable: type(no evidence recorded); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| SPPU Pune | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 
-Kept: 17 of 17
+Kept: 24 of 24
 
 ## Programme match log
 
@@ -50,7 +57,7 @@ Kept: 17 of 17
 
 ## Institution-level claim match counts (diagnostic only)
 
-These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 62 claims were checked: 24 matched once, 36 matched the same phrase several times (the page simply repeats it), 2 matched different wording (review these).
+These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 79 claims were checked: 29 matched once, 48 matched the same phrase several times (the page simply repeats it), 2 matched different wording (review these).
 
 | Institution | Claim | Matches | Shape | Distinct wordings |
 |---|---|---|---|---|
@@ -72,7 +79,7 @@ These claims always use the FIRST match. This section records how many places ea
 | iisc-bengaluru | name | 3 | repeated | indian institute of science |
 | iisc-bengaluru | city | 2 | repeated | bengaluru |
 | iisc-bengaluru | academicDomains:science | 3 | repeated | indian institute of science |
-| university-of-delhi | name | 13 | varied | delhi university / university of delhi |
+| university-of-delhi | name | 14 | varied | delhi university / university of delhi |
 | university-of-delhi | city | 3 | repeated | delhi university |
 | aiims-delhi | name | 3 | repeated | all india institute of medical sciences |
 | aiims-delhi | city | 2 | repeated | medical sciences, new delhi |
@@ -80,15 +87,27 @@ These claims always use the FIRST match. This section records how many places ea
 | spa-delhi | name | 5 | repeated | school of planning and architecture |
 | spa-delhi | city | 2 | repeated | architecture, new delhi |
 | spa-delhi | academicDomains:architecture | 5 | repeated | planning and architecture |
-| nlsiu-bengaluru | name | 7 | repeated | national law school of india university |
+| nlsiu-bengaluru | name | 8 | repeated | national law school of india university |
 | nlsiu-bengaluru | city | 3 | repeated | university, bengaluru |
-| nlsiu-bengaluru | academicDomains:law | 7 | repeated | national law school |
-| iim-ahmedabad | name | 3 | repeated | indian institute of management ahmedabad |
-| iim-ahmedabad | city | 3 | repeated | management ahmedabad |
-| iim-ahmedabad | academicDomains:business | 3 | repeated | indian institute of management |
+| nlsiu-bengaluru | academicDomains:law | 8 | repeated | national law school |
+| iim-ahmedabad | name | 2 | repeated | indian institute of management ahmedabad |
+| iim-ahmedabad | city | 2 | repeated | management ahmedabad |
+| iim-ahmedabad | academicDomains:business | 2 | repeated | indian institute of management |
 | vit-vellore | city | 8 | repeated | vellore |
 | banaras-hindu-university | name | 6 | repeated | banaras hindu university |
-| aiims-bhopal | name | 15 | repeated | aiims bhopal |
-| aiims-bhopal | city | 15 | repeated | aiims bhopal |
+| aiims-bhopal | name | 16 | repeated | aiims bhopal |
+| aiims-bhopal | city | 16 | repeated | aiims bhopal |
 | anna-university | name | 191 | repeated | anna university |
 | anna-university | city | 25 | repeated | anna university, chennai |
+| amity-university-noida | name | 3 | repeated | amity university noida |
+| amity-university-noida | city | 3 | repeated | amity university noida |
+| chandigarh-university | name | 33 | repeated | chandigarh university |
+| symbiosis-international | name | 12 | repeated | symbiosis international (deemed university) |
+| symbiosis-international | city | 12 | repeated | lavale, pune |
+| symbiosis-international | institutionType | 12 | repeated | deemed university |
+| christ-university | name | 9 | repeated | christ (deemed to be university) |
+| christ-university | institutionType | 10 | repeated | deemed to be university |
+| srm-ist | city | 5 | repeated | kattankulathur |
+| osmania-university | name | 38 | repeated | osmania university |
+| sppu-pune | name | 15 | repeated | savitribai phule pune university |
+| sppu-pune | city | 17 | repeated | pune university |

@@ -48,7 +48,9 @@ await regionBtn.focus(); await p.keyboard.press('Enter');
 ok('Enter selects a region (aria-pressed)', (await regionBtn.getAttribute('aria-pressed')) === 'true');
 await p.waitForTimeout(300);
 const infoText = await sec.innerText();
-ok('region panel shows the verified count and the grouping note', /5 institutions checked/.test(infoText) && /Tamil Nadu, Karnataka/.test(infoText));
+const southStates = ['Tamil Nadu', 'Karnataka', 'Kerala', 'Andhra Pradesh', 'Telangana', 'Puducherry'];
+const southCount = data.institutions.filter((i) => southStates.includes(i.state)).length;
+ok('region panel shows the verified count and the grouping note', new RegExp(`${southCount} institutions checked`).test(infoText) && /Tamil Nadu, Karnataka/.test(infoText), `expected ${southCount} in South India`);
 
 // institution by keyboard
 const iitm = mobile ? sec.locator('ol[aria-label="Institutions"] button', { hasText: 'IIT Madras' }) : sec.locator('button[aria-label^="Indian Institute of Technology Madras"]');
