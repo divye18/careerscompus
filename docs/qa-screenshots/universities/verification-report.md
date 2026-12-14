@@ -36,8 +36,12 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | IIM Bangalore | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | NIT Trichy | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | Jadavpur Kolkata | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
+| IIT Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIIT Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Calcutta | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Lucknow | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 
-Kept: 30 of 32
+Kept: 34 of 36
 
 ## Programme match log
 

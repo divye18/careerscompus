@@ -36,8 +36,12 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | IIM Bangalore | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | NIT Trichy | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | Jadavpur Kolkata | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
+| IIT Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIIT Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Calcutta | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Lucknow | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 
-Kept: 30 of 32
+Kept: 34 of 36
 
 ## Programme match log
 
@@ -65,7 +69,7 @@ Kept: 30 of 32
 
 ## Institution-level claim match counts (diagnostic only)
 
-These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 91 claims were checked: 29 matched once, 59 matched the same phrase several times (the page simply repeats it), 3 matched different wording (review these).
+These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 99 claims were checked: 29 matched once, 66 matched the same phrase several times (the page simply repeats it), 4 matched different wording (review these).
 
 | Institution | Claim | Matches | Shape | Distinct wordings |
 |---|---|---|---|---|
@@ -131,3 +135,11 @@ These claims always use the FIRST match. This section records how many places ea
 | iim-bangalore | city | 15 | varied | bangalore / bengaluru |
 | nit-trichy | name | 3 | repeated | national institute of technology |
 | nit-trichy | city | 9 | repeated | tiruchirappalli |
+| iit-hyderabad | name | 3 | repeated | indian institute of technology hyderabad |
+| iit-hyderabad | city | 35 | repeated | hyderabad |
+| iiit-hyderabad | name | 3 | repeated | international institute of information technology |
+| iiit-hyderabad | city | 10 | repeated | hyderabad |
+| iim-calcutta | name | 7 | repeated | indian institute of management calcutta |
+| iim-calcutta | city | 51 | varied | calcutta / kolkata |
+| iim-lucknow | name | 2 | repeated | indian institute of management lucknow |
+| iim-lucknow | city | 37 | repeated | lucknow |

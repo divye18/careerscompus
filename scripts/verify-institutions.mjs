@@ -35,7 +35,7 @@ const CITY_STATE = {
   'New Delhi': 'Delhi', Delhi: 'Delhi', Mumbai: 'Maharashtra', Chennai: 'Tamil Nadu', Kanpur: 'Uttar Pradesh', Kharagpur: 'West Bengal',
   Guwahati: 'Assam', Bengaluru: 'Karnataka', Pilani: 'Rajasthan', Vellore: 'Tamil Nadu', Varanasi: 'Uttar Pradesh', Bhopal: 'Madhya Pradesh', Ahmedabad: 'Gujarat',
   Noida: 'Uttar Pradesh', Mohali: 'Punjab', Pune: 'Maharashtra', Kattankulathur: 'Tamil Nadu', Hyderabad: 'Telangana',
-  Aligarh: 'Uttar Pradesh', Roorkee: 'Uttarakhand', Tiruchirappalli: 'Tamil Nadu', Kolkata: 'West Bengal',
+  Aligarh: 'Uttar Pradesh', Roorkee: 'Uttarakhand', Tiruchirappalli: 'Tamil Nadu', Kolkata: 'West Bengal', Lucknow: 'Uttar Pradesh', Warangal: 'Telangana',
 };
 const UA = { 'user-agent': 'Mozilla/5.0 (CareersCompus institution data verification; contact via project repository)' };
 const strip = (h) => h.replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>/gi, ' ').replace(/<[^>]+>/g, ' ').replace(/&nbsp;|&#160;/g, ' ').replace(/&amp;/g, '&').replace(/&#8211;/g, '–').replace(/&#8217;/g, '’').replace(/-->/g, ' ').replace(/\s+/g, ' ');

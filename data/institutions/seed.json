@@ -145,6 +145,22 @@
     { "id": "jadavpur-university", "name": "Jadavpur University", "short": "Jadavpur Kolkata", "website": "https://jadavpuruniversity.in/", "city": "Kolkata",
       "nameEv": { "url": "https://jadavpuruniversity.in/", "re": "Jadavpur University" },
       "cityEv": { "url": "https://jadavpuruniversity.in/", "re": "Kolkata" },
+      "domains": [] },
+    { "id": "iit-hyderabad", "name": "Indian Institute of Technology Hyderabad", "short": "IIT Hyderabad", "website": "https://iith.ac.in/", "city": "Hyderabad",
+      "nameEv": { "url": "https://iith.ac.in/", "re": "Indian Institute of Technology Hyderabad" },
+      "cityEv": { "url": "https://iith.ac.in/", "re": "Hyderabad" },
+      "domains": [] },
+    { "id": "iiit-hyderabad", "name": "International Institute of Information Technology Hyderabad", "short": "IIIT Hyderabad", "website": "https://www.iiit.ac.in/", "city": "Hyderabad",
+      "nameEv": { "url": "https://www.iiit.ac.in/", "re": "International Institute of Information Technology" },
+      "cityEv": { "url": "https://www.iiit.ac.in/", "re": "Hyderabad" },
+      "domains": [] },
+    { "id": "iim-calcutta", "name": "Indian Institute of Management Calcutta", "short": "IIM Calcutta", "website": "https://www.iimcal.ac.in/", "city": "Kolkata",
+      "nameEv": { "url": "https://www.iimcal.ac.in/", "re": "Indian Institute of Management Calcutta" },
+      "cityEv": { "url": "https://www.iimcal.ac.in/", "re": "Kolkata|Calcutta" },
+      "domains": [] },
+    { "id": "iim-lucknow", "name": "Indian Institute of Management Lucknow", "short": "IIM Lucknow", "website": "https://www.iiml.ac.in/", "city": "Lucknow",
+      "nameEv": { "url": "https://www.iiml.ac.in/", "re": "Indian Institute of Management Lucknow" },
+      "cityEv": { "url": "https://www.iiml.ac.in/", "re": "Lucknow" },
       "domains": [] }
   ]
 }

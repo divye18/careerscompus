@@ -1945,6 +1945,214 @@
      "detail": "No programmes have been checked for this institution yet."
     }
    }
+  },
+  {
+   "id": "iit-hyderabad",
+   "name": "Indian Institute of Technology Hyderabad",
+   "shortName": "IIT Hyderabad",
+   "slug": "iit-hyderabad",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "country": "India",
+   "officialWebsite": "https://iith.ac.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://iith.ac.in/",
+     "quote": "of SRC Office of the Registrar Stores & Purchase Careers Donate to IITH Visit IITH Search Indian Institute of Technology Hyderabad (IITH) Inventing and Innovating in Technology for Humanity (IITH) Announcements PhD Admissions"
+    },
+    {
+     "field": "city",
+     "url": "https://iith.ac.in/",
+     "quote": "Home | IIT Hyderabad English हिंदी Home Academics Admissions Programs Departments Calendars & Timetables Office"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://iith.ac.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-14",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "iiit-hyderabad",
+   "name": "International Institute of Information Technology Hyderabad",
+   "shortName": "IIIT Hyderabad",
+   "slug": "iiit-hyderabad",
+   "city": "Hyderabad",
+   "state": "Telangana",
+   "country": "India",
+   "officialWebsite": "https://www.iiit.ac.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.iiit.ac.in/",
+     "quote": "Dirty streets, smarter solutions: IIIT-H researchers develop AI to track garbage dumping 1 December 2026 Researchers at the International Institute of Information Technology Hyderabad (IIIT-H) believe Artificial Intelligence (AI) could help civic authorities find a lasting solution to this problem."
+    },
+    {
+     "field": "city",
+     "url": "https://www.iiit.ac.in/",
+     "quote": "Home - IIIT Hyderabad Skip to content CONTACT ABOUT At a Glance Vision and Mission History Governing Council Achievements"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.iiit.ac.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-14",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "iim-calcutta",
+   "name": "Indian Institute of Management Calcutta",
+   "shortName": "IIM Calcutta",
+   "slug": "iim-calcutta",
+   "city": "Kolkata",
+   "state": "West Bengal",
+   "country": "India",
+   "officialWebsite": "https://www.iimcal.ac.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.iimcal.ac.in/",
+     "quote": "Tour Explore Joka Academics at IIM Calcutta Doctoral Programme The Doctoral Programme of the Indian Institute of Management Calcutta was started in 1971."
+    },
+    {
+     "field": "city",
+     "url": "https://www.iimcal.ac.in/",
+     "quote": "Home | IIM Calcutta Skip to main content हिन्दी English English हिन्दी Search button icon About Administration"
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.iimcal.ac.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-14",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
+  },
+  {
+   "id": "iim-lucknow",
+   "name": "Indian Institute of Management Lucknow",
+   "shortName": "IIM Lucknow",
+   "slug": "iim-lucknow",
+   "city": "Lucknow",
+   "state": "Uttar Pradesh",
+   "country": "India",
+   "officialWebsite": "https://www.iiml.ac.in/",
+   "institutionType": null,
+   "establishedYear": null,
+   "academicDomains": [],
+   "availableCourses": [],
+   "coordinates": null,
+   "sources": [
+    {
+     "field": "name",
+     "url": "https://www.iiml.ac.in/",
+     "quote": "full time, one-year residential management programme will be launched in April 2027 at the Indian Institute of Management Lucknow, Noida Campus."
+    },
+    {
+     "field": "city",
+     "url": "https://www.iiml.ac.in/",
+     "quote": "Home | Official Website of Indian Institute of Management,Lucknow This page uses Javascript."
+    },
+    {
+     "field": "officialWebsite",
+     "url": "https://www.iiml.ac.in/",
+     "quote": "official website reachable"
+    }
+   ],
+   "lastVerified": "2026-12-14",
+   "notes": {},
+   "gaps": {
+    "institutionType": {
+     "category": "not-recorded",
+     "detail": "No statement of the institution type has been recorded."
+    },
+    "establishedYear": {
+     "category": "not-recorded",
+     "detail": "No unambiguous statement of the founding year has been recorded."
+    },
+    "academicDomains": {
+     "category": "not-recorded",
+     "detail": "This institution is multi-disciplinary; no single statement of its fields was recorded."
+    },
+    "availableCourses": {
+     "category": "not-recorded",
+     "detail": "No programmes have been checked for this institution yet."
+    }
+   }
   }
  ]
 }

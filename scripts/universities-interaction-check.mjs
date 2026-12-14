@@ -99,7 +99,7 @@ ok('Reset filters restores every institution and clears selections', (await visi
 ok('Reset is disabled when nothing is applied', await sec.getByRole('button', { name: 'Reset filters' }).isDisabled());
 
 // international is honest
-const intl = mobile ? sec.getByRole('button', { name: /^International/ }) : sec.locator('button[aria-label^="International"]');
+const intl = mobile ? sec.getByRole('button', { name: /^International(?! Institute)/ }) : sec.locator('button[aria-label^="International, "]');
 await intl.click();
 ok('International says no institutions are verified yet', /No international institutions have been verified yet/.test(await sec.innerText()));
 await sec.getByRole('button', { name: /Show all regions|Reset filters/ }).first().click();
