@@ -7,6 +7,10 @@ export const metadata = pageMetadata(
   'Ask about a course, a university or admissions, and the CareersCompus team will reply by email or phone.',
 );
 
+const CONTACT_EMAIL = 'bajajhemant4878@gmail.com';
+const CONTACT_PHONE = '+91 70680 60000';
+const CONTACT_PHONE_TEL = '+917068060000';
+
 const STEPS = [
   'Tell us what you are deciding and where you are now.',
   'The team reads every enquiry and replies by email or phone.',
@@ -34,6 +38,27 @@ export default function ContactPage() {
               </li>
             ))}
           </ol>
+          <div className="mt-10 max-w-md">
+            <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-champagne">Or reach us directly</p>
+            <dl className="mt-3 border-t border-ivory/15">
+              <div className="grid grid-cols-[72px_1fr] gap-3 border-b border-ivory/15 py-4 text-[15px]">
+                <dt className="font-mono text-[12px] text-ivory/70">Email</dt>
+                <dd>
+                  <a href={`mailto:${CONTACT_EMAIL}`} className="text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                    {CONTACT_EMAIL}
+                  </a>
+                </dd>
+              </div>
+              <div className="grid grid-cols-[72px_1fr] gap-3 border-b border-ivory/15 py-4 text-[15px]">
+                <dt className="font-mono text-[12px] text-ivory/70">Phone</dt>
+                <dd>
+                  <a href={`tel:${CONTACT_PHONE_TEL}`} className="text-ivory underline decoration-ivory/40 underline-offset-4 hover:decoration-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
+                    {CONTACT_PHONE}
+                  </a>
+                </dd>
+              </div>
+            </dl>
+          </div>
         </div>
         <div className="lg:pt-4">
           <EnquiryForm />
