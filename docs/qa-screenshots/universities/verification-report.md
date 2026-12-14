@@ -1,4 +1,4 @@
-# Institution data verification (2026-12-01) 
+# Institution data verification (2026-12-14) 
 
 Every kept claim matched a pattern on the live official page; quotes are exact, word-bounded excerpts. Anything not listed as verified is shown to students as unavailable, with its recorded reason.
 
@@ -28,8 +28,16 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | SRM | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | Osmania University | kept | unavailable: type(no evidence recorded); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | SPPU Pune | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| JNU Delhi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Jamia Delhi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| AMU Aligarh | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
+| UoH Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIT Roorkee | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Bangalore | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| NIT Trichy | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Jadavpur Kolkata | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
 
-Kept: 24 of 24
+Kept: 30 of 32
 
 ## Programme match log
 

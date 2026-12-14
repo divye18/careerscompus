@@ -1,4 +1,4 @@
-# Institution data verification (2026-12-01) 
+# Institution data verification (2026-12-14) 
 
 Every kept claim matched a pattern on the live official page; quotes are exact, word-bounded excerpts. Anything not listed as verified is shown to students as unavailable, with its recorded reason.
 
@@ -28,8 +28,16 @@ Every kept claim matched a pattern on the live official page; quotes are exact, 
 | SRM | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | Osmania University | kept | unavailable: type(no evidence recorded); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
 | SPPU Pune | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| JNU Delhi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Jamia Delhi | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| AMU Aligarh | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
+| UoH Hyderabad | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIT Roorkee | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| IIM Bangalore | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| NIT Trichy | kept | unavailable: type(no evidence recorded); established(no unambiguous evidence); domains(multi-disciplinary; not verifiable from one phrase); courses(not yet verified) |
+| Jadavpur Kolkata | DROPPED | name:UNABLE_TO_VERIFY_LEAF_SIGNATURE city:UNABLE_TO_VERIFY_LEAF_SIGNATURE website:UNABLE_TO_VERIFY_LEAF_SIGNATURE |
 
-Kept: 24 of 24
+Kept: 30 of 32
 
 ## Programme match log
 
@@ -57,7 +65,7 @@ Kept: 24 of 24
 
 ## Institution-level claim match counts (diagnostic only)
 
-These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 79 claims were checked: 29 matched once, 48 matched the same phrase several times (the page simply repeats it), 2 matched different wording (review these).
+These claims always use the FIRST match. This section records how many places each pattern matched; it never changes a fact. 91 claims were checked: 29 matched once, 59 matched the same phrase several times (the page simply repeats it), 3 matched different wording (review these).
 
 | Institution | Claim | Matches | Shape | Distinct wordings |
 |---|---|---|---|---|
@@ -87,27 +95,39 @@ These claims always use the FIRST match. This section records how many places ea
 | spa-delhi | name | 5 | repeated | school of planning and architecture |
 | spa-delhi | city | 2 | repeated | architecture, new delhi |
 | spa-delhi | academicDomains:architecture | 5 | repeated | planning and architecture |
-| nlsiu-bengaluru | name | 8 | repeated | national law school of india university |
-| nlsiu-bengaluru | city | 3 | repeated | university, bengaluru |
-| nlsiu-bengaluru | academicDomains:law | 8 | repeated | national law school |
+| nlsiu-bengaluru | name | 7 | repeated | national law school of india university |
+| nlsiu-bengaluru | city | 2 | repeated | university, bengaluru |
+| nlsiu-bengaluru | academicDomains:law | 7 | repeated | national law school |
 | iim-ahmedabad | name | 2 | repeated | indian institute of management ahmedabad |
 | iim-ahmedabad | city | 2 | repeated | management ahmedabad |
 | iim-ahmedabad | academicDomains:business | 2 | repeated | indian institute of management |
 | vit-vellore | city | 8 | repeated | vellore |
 | banaras-hindu-university | name | 6 | repeated | banaras hindu university |
-| aiims-bhopal | name | 16 | repeated | aiims bhopal |
-| aiims-bhopal | city | 16 | repeated | aiims bhopal |
+| aiims-bhopal | name | 17 | repeated | aiims bhopal |
+| aiims-bhopal | city | 17 | repeated | aiims bhopal |
 | anna-university | name | 191 | repeated | anna university |
 | anna-university | city | 25 | repeated | anna university, chennai |
-| amity-university-noida | name | 3 | repeated | amity university noida |
-| amity-university-noida | city | 3 | repeated | amity university noida |
-| chandigarh-university | name | 33 | repeated | chandigarh university |
+| amity-university-noida | name | 2 | repeated | amity university noida |
+| amity-university-noida | city | 2 | repeated | amity university noida |
+| chandigarh-university | name | 34 | repeated | chandigarh university |
 | symbiosis-international | name | 12 | repeated | symbiosis international (deemed university) |
-| symbiosis-international | city | 12 | repeated | lavale, pune |
+| symbiosis-international | city | 10 | repeated | lavale, pune |
 | symbiosis-international | institutionType | 12 | repeated | deemed university |
 | christ-university | name | 9 | repeated | christ (deemed to be university) |
 | christ-university | institutionType | 10 | repeated | deemed to be university |
 | srm-ist | city | 5 | repeated | kattankulathur |
-| osmania-university | name | 38 | repeated | osmania university |
+| osmania-university | name | 40 | repeated | osmania university |
+| osmania-university | city | 2 | repeated | osmania university, hyderabad |
 | sppu-pune | name | 15 | repeated | savitribai phule pune university |
 | sppu-pune | city | 17 | repeated | pune university |
+| jnu-delhi | name | 4 | repeated | jawaharlal nehru university |
+| jnu-delhi | city | 3 | repeated | new delhi |
+| jamia-millia-islamia | name | 17 | repeated | jamia millia islamia |
+| university-of-hyderabad | name | 7 | repeated | university of hyderabad |
+| university-of-hyderabad | city | 11 | repeated | hyderabad |
+| iit-roorkee | name | 36 | repeated | indian institute of technology roorkee |
+| iit-roorkee | city | 217 | repeated | roorkee |
+| iim-bangalore | name | 6 | repeated | indian institute of management bangalore |
+| iim-bangalore | city | 15 | varied | bangalore / bengaluru |
+| nit-trichy | name | 3 | repeated | national institute of technology |
+| nit-trichy | city | 9 | repeated | tiruchirappalli |
