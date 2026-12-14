@@ -16,6 +16,21 @@ export interface Enquiry {
   message: string;
 }
 
+/** A link to the enquiry page with the topic and the course or university already filled in. */
+export function enquiryHref(topic: (typeof ENQUIRY_TOPICS)[number], about: string): string {
+  const q = new URLSearchParams({ topic, about: about.slice(0, 120) });
+  return `/contact?${q.toString()}`;
+}
+
+/** Reads a prefill from the query string, keeping only values the form would accept. */
+export function prefillFromQuery(get: (key: string) => string | null): Pick<Enquiry, 'topic' | 'about'> {
+  const topic = get('topic') ?? '';
+  return {
+    topic: (ENQUIRY_TOPICS as readonly string[]).includes(topic) ? topic : '',
+    about: (get('about') ?? '').trim().slice(0, 120),
+  };
+}
+
 export type EnquiryErrors = Partial<Record<keyof Enquiry, string>>;
 
 export const LIMITS = { name: 80, email: 120, phone: 20, state: 60, about: 120, message: 1500 } as const;

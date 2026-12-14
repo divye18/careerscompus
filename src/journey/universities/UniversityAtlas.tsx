@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useReducer, useRef, useState, type ReactNode } from 'react';
 import { DOMAINS } from '@/content/domains';
+import { enquiryHref } from '@/content/enquiry';
 import {
   INSTITUTIONS,
   REGIONS,
@@ -148,8 +150,14 @@ function InfoPanel({ s, dispatch, visibleCount, regionCount }: { s: State; dispa
         {inst.city}, {inst.state}
       </p>
       <h3 className="mt-2 font-atlas text-[clamp(28px,2.6vw,36px)] leading-[1.05] text-ivory">{inst.name}</h3>
-      <div className="mt-4">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <AddToCompare mode="institutions" id={inst.id} name={inst.shortName} label="Add to comparison" />
+        <Link
+          href={enquiryHref('A university', inst.name)}
+          className={`inline-flex min-h-[44px] items-center rounded-atlas-sm border border-ivory/30 px-4 text-[14px] text-ivory transition-colors hover:border-ivory/60 active:bg-ivory/10 ${focusRing}`}
+        >
+          Enquire about this university
+        </Link>
       </div>
       <dl className="mt-5 space-y-4">
         <Fact label="Institution type" status={inst.institutionType ? 'verified' : 'unverified'}>{inst.institutionType ? TYPE_SINGULAR[inst.institutionType] : <Soon />}</Fact>

@@ -3,6 +3,7 @@ import { ComparisonStudio } from '@/journey/compare/ComparisonStudio';
 import { ActionStudio } from '@/journey/action/ActionStudio';
 import { SceneRailLane } from '@/journey/layers/SceneRailLane';
 import { PageTop } from '@/components/layout/PageTop';
+import { PageNext } from '@/components/layout/PageNext';
 import { pageMetadata } from '@/lib/pageMeta';
 
 export const metadata = pageMetadata(
@@ -22,6 +23,7 @@ export default function UniversitiesPage() {
         <ActionStudio />
         <SceneRailLane />
       </div>
+      <PageNext current="/universities" title="Ready to ask a question?" text="Tell us what you are deciding. The team replies by email or phone, and your course or university is filled in if you came from one." />
     </main>
   );
 }

@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 import { pageMetadata } from '@/lib/pageMeta';
 
@@ -61,7 +62,9 @@ export default function ContactPage() {
           </div>
         </div>
         <div className="lg:pt-4">
-          <EnquiryForm />
+          <Suspense fallback={null}>
+            <EnquiryForm />
+          </Suspense>
         </div>
       </section>
     </main>

@@ -72,9 +72,14 @@ const note = await sec.innerText();
 ok('Class 10 + Medicine says no common route is listed (not an invented one)', /No common route from Class 10/i.test(note));
 await sec.getByRole('button', { name: 'Start over' }).click();
 
-// 5. 'Explore this course' is honest
-const ex = sec.getByRole('button', { name: /Explore this course/ });
-ok('"Explore this course" is aria-disabled and labelled Soon', (await ex.getAttribute('aria-disabled')) === 'true' && /Soon/i.test(await ex.innerText()));
+// 5. the enquiry action: absent until a course is chosen, then a link to Contact with the course filled in
+ok('No enquiry link before a course is chosen', (await sec.getByRole('link', { name: /Enquire about this course/ }).count()) === 0);
+await dom('Law').click(); await sec.locator('button[aria-label="Current education: Class 12"]').click();
+await sec.locator('button[aria-label^="Course:"]').first().click();
+const enq = sec.getByRole('link', { name: /Enquire about this course/ });
+const enqHref = (await enq.getAttribute('href')) || '';
+ok('"Enquire about this course" links to Contact with topic and course', /^\/contact\?/.test(enqHref) && /topic=A\+course/.test(enqHref) && /about=/.test(enqHref), enqHref);
+await sec.getByRole('button', { name: 'Start over' }).click();
 
 // 6. content honesty: no invented figures/claims anywhere in the scene
 await dom('Law').click(); await sec.locator('button[aria-label="Current education: Class 12"]').click();

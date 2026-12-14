@@ -71,7 +71,7 @@ export function Footer() {
             <h3 className="text-ivory font-mono text-xs font-normal uppercase tracking-[0.16em] mb-6">Contact</h3>
             <p className="text-sm leading-relaxed">
               Questions about courses, universities or admissions?{' '}
-              <Link href="/contact" className="text-ivory underline underline-offset-4 hover:text-champagne">
+              <Link href="/contact" className="-my-3 inline-block py-3 text-ivory underline underline-offset-4 transition-colors hover:text-champagne focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-300">
                 Send an enquiry
               </Link>
               .

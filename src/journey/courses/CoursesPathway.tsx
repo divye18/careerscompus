@@ -1,7 +1,9 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useReducer, useRef, type ReactNode } from 'react';
 import { useReducedMotion } from 'framer-motion';
+import { enquiryHref } from '@/content/enquiry';
 import { DOMAINS } from '@/content/domains';
 import type { DomainId } from '@/theme/tokens';
 import { COURSES, ENTRANCE_PLACEHOLDER, LEVELS, PATHWAY_DISCLAIMER, coursesFor, type Course, type LevelId } from '@/content/pathways';
@@ -407,22 +409,24 @@ export function CoursesPathway() {
               </div>
             )}
             <div className="mt-4 flex flex-wrap gap-2.5">
+              {course ? (
+                <Link
+                  href={enquiryHref('A course', course.name)}
+                  className={`inline-flex min-h-[44px] items-center rounded-atlas bg-ivory px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ivory-100 active:opacity-90 ${focusRing}`}
+                >
+                  Enquire about this course
+                </Link>
+              ) : null}
               <button
                 type="button"
                 onClick={() => goTo('act-guidance')}
-                className={`inline-flex min-h-[44px] items-center rounded-atlas bg-ivory px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ivory-100 ${focusRing}`}
+                className={
+                  course
+                    ? `inline-flex min-h-[44px] items-center rounded-atlas border border-ivory/30 px-5 text-sm font-semibold text-ivory transition-colors hover:border-ivory/60 active:bg-ivory/10 ${focusRing}`
+                    : `inline-flex min-h-[44px] items-center rounded-atlas bg-ivory px-5 text-sm font-semibold text-ink-950 transition-colors hover:bg-ivory-100 active:opacity-90 ${focusRing}`
+                }
               >
                 About guidance
-              </button>
-              <button
-                type="button"
-                aria-disabled="true"
-                title="Course pages open when the courses library launches"
-                onClick={(e) => e.preventDefault()}
-                className={`inline-flex min-h-[44px] cursor-not-allowed items-center gap-2 rounded-atlas border border-ivory/30 px-4 text-sm font-semibold text-ivory/90 ${focusRing}`}
-              >
-                Explore this course
-                <span className="font-mono text-[11px] uppercase tracking-wider text-ivory/80">Soon</span>
               </button>
             </div>
           </div>

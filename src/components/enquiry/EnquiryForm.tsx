@@ -1,8 +1,10 @@
 'use client';
 
 import { useId, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import Link from 'next/link';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ENQUIRY_TOPICS, LIMITS, QUALIFICATIONS, checkEnquiry, type Enquiry, type EnquiryErrors } from '@/content/enquiry';
+import { useSearchParams } from 'next/navigation';
+import { ENQUIRY_TOPICS, LIMITS, QUALIFICATIONS, checkEnquiry, prefillFromQuery, type Enquiry, type EnquiryErrors } from '@/content/enquiry';
 
 type Status = 'idle' | 'sending' | 'sent' | 'not-configured' | 'failed';
 
@@ -34,7 +36,8 @@ function Field({ id, label, required, error, hint, children }: { id: string; lab
 export function EnquiryForm() {
   const uid = useId();
   const id = (k: string) => `${uid}-${k}`;
-  const [v, setV] = useState<Enquiry>(EMPTY);
+  const params = useSearchParams();
+  const [v, setV] = useState<Enquiry>(() => ({ ...EMPTY, ...prefillFromQuery((k) => params.get(k)) }));
   const [errors, setErrors] = useState<EnquiryErrors>({});
   const [status, setStatus] = useState<Status>('idle');
   const formRef = useRef<HTMLFormElement>(null);
@@ -77,6 +80,26 @@ export function EnquiryForm() {
       setStatus('failed');
     }
   };
+
+  if (status === 'sent') {
+    return (
+      <div role="status" className="rounded-atlas border border-ivory/20 p-6 sm:p-8">
+        <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne">Enquiry sent</p>
+        <h2 tabIndex={-1} ref={(el) => el?.focus({ preventScroll: true })} className="mt-3 font-atlas text-[clamp(28px,3.4vw,40px)] font-normal leading-[1.1] text-ivory outline-none">
+          Thank you. We have your enquiry.
+        </h2>
+        <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ivory/85">The team will reply by email or phone. Until then you can keep exploring.</p>
+        <div className="mt-6 flex flex-wrap gap-3">
+          <Link href="/courses" className="inline-flex min-h-[48px] items-center rounded-atlas bg-ivory px-6 text-[15px] font-semibold text-ink-950 transition-colors hover:bg-ivory-100 active:opacity-90 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan">
+            Explore courses
+          </Link>
+          <button type="button" onClick={() => setStatus('idle')} className="inline-flex min-h-[48px] items-center rounded-atlas border border-ivory/30 px-6 text-[15px] font-semibold text-ivory transition-colors hover:border-ivory/60 active:bg-ivory/10 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan">
+            Send another enquiry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <form ref={formRef} noValidate onSubmit={submit} aria-describedby={id('note')} className="grid gap-6 sm:grid-cols-2">
@@ -127,7 +150,7 @@ export function EnquiryForm() {
         <button
           type="submit"
           disabled={status === 'sending'}
-          className="inline-flex min-h-[48px] items-center justify-center rounded-atlas bg-ivory px-7 text-[15px] font-semibold text-ink-950 transition-colors hover:bg-ivory-100 disabled:opacity-70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan"
+          className="inline-flex min-h-[48px] items-center justify-center rounded-atlas bg-ivory px-7 text-[15px] font-semibold text-ink-950 transition-colors hover:bg-ivory-100 active:opacity-90 disabled:opacity-70 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-cyan"
         >
           {status === 'sending' ? 'Sending…' : 'Send enquiry'}
         </button>
@@ -135,7 +158,7 @@ export function EnquiryForm() {
 
       <div aria-live="polite" className="sm:col-span-2">
         <AnimatePresence mode="wait">
-          {(status === 'sent' || status === 'not-configured' || status === 'failed') && (
+          {(status === 'not-configured' || status === 'failed') && (
             <motion.p
               key={status}
               initial={{ opacity: 0, y: 6 }}
@@ -145,7 +168,6 @@ export function EnquiryForm() {
               role="status"
               className="rounded-atlas border border-ivory/20 px-4 py-3 text-[15px] leading-relaxed text-ivory"
             >
-              {status === 'sent' && 'Thank you. Your enquiry has been sent, and the team will reply by email or phone.'}
               {status === 'not-configured' && 'Sorry, enquiries can’t be sent from this preview yet. Nothing was sent; please try again once the site launches.'}
               {status === 'failed' && 'Sorry, your enquiry could not be sent just now. Please check your connection and try again.'}
             </motion.p>

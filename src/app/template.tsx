@@ -19,7 +19,7 @@ export default function Template({ children }: { children: ReactNode }) {
     <motion.div
       initial={fade ? { opacity: 0 } : false}
       animate={{ opacity: 1 }}
-      transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
       className="motion-reduce:!opacity-100"
     >
       {children}
