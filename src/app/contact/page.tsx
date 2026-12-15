@@ -1,16 +1,13 @@
 import { Suspense } from 'react';
 import { EnquiryForm } from '@/components/enquiry/EnquiryForm';
 import { pageMetadata } from '@/lib/pageMeta';
+import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from '@/content/contact';
 
 export const metadata = pageMetadata(
   '/contact',
   'Enquire',
   'Ask about a course, a university or admissions, and the CareersCompus team will reply by email or phone.',
 );
-
-const CONTACT_EMAIL = 'bajajhemant4878@gmail.com';
-const CONTACT_PHONE = '+91 70680 60000';
-const CONTACT_PHONE_TEL = '+917068060000';
 
 const STEPS = [
   'Tell us what you are deciding and where you are now.',

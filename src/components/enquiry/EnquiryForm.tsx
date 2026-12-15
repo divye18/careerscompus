@@ -145,7 +145,7 @@ export function EnquiryForm() {
 
       <div className="sm:col-span-2 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <p id={id('note')} className="max-w-md text-[13px] leading-relaxed text-silver">
-          Your details are used only to reply to this enquiry. They are not shared or sold.
+          Your details are used only to reply to this enquiry. They are not shared or sold. <Link href="/privacy" className="text-ivory underline underline-offset-4 hover:text-champagne">Privacy Policy</Link>
         </p>
         <button
           type="submit"

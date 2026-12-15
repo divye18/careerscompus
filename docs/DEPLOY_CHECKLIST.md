@@ -22,10 +22,10 @@ Never commit real values. `.env.example` lists the names; `.env.local` is git-ig
 
 ## 3. After deploying
 
-- [ ] Open `/`, `/courses`, `/universities`, `/contact`; click each header link.
+- [ ] Open `/`, `/courses`, `/universities`, `/contact`, `/privacy`, `/terms`; click each header and footer link.
 - [ ] Submit a real enquiry; confirm the email arrives (check spam).
 - [ ] Check response headers on `/` include the CSP and other security headers.
-- [ ] `/robots.txt` and `/sitemap.xml` load; sitemap lists 4 URLs.
+- [ ] `/robots.txt` and `/sitemap.xml` load; sitemap lists 6 URLs (home, courses, universities, contact, privacy, terms).
 - [ ] Confirm the live site is indexable only if it is the production site.
 
 ## 4. Known limits
@@ -33,3 +33,9 @@ Never commit real values. `.env.example` lists the names; `.env.local` is git-ig
 - The enquiry form has a honeypot field and a best-effort limit of 5 enquiries per address per 10 minutes. The counts live in each server instance’s memory, so on a multi-instance host use the host’s own rate limiting too.
 - The public email and phone on the Contact page are visible to scrapers.
 - Some institutions are not listed because their official sites could not be verified automatically (invalid certificate, blocked requests or JS-only pages).
+
+## 5. Before you announce
+
+- [ ] Read `/privacy` and `/terms` and have them reviewed by whoever is responsible for them. They describe only what the site does today (one enquiry form, no cookies or analytics, Resend for email). They name no legal entity, retention period or grievance officer; add those if your situation needs them.
+- [ ] Share a link in a chat app to check the preview image (`/opengraph-image`).
+- [ ] Set `SITE_ENV=production` at build time on the live host: the robots and sitemap files are generated during the build, so a runtime-only variable is too late.

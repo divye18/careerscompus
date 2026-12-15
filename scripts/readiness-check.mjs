@@ -21,19 +21,21 @@ for (const [w, h] of [[1440, 900], [390, 844]]) {
   await p.goto(URL, { waitUntil: 'domcontentloaded' });
   await sleep(1500);
   if (w === 1440) {
-    const g = await p.evaluate(() => { const s = document.getElementById('act-guidance'); const f = s.querySelector('form'); return { inputs: [...f.querySelectorAll('input,textarea')].length, tel: !!f.querySelector('[type=tel],[autocomplete=tel],[autocomplete=name]'), btnDisabled: f.querySelector('button').disabled, btn: f.querySelector('button').textContent.trim(), text: s.innerText }; });
-    ok('counselling form has no name or phone field', g.inputs === 0 && !g.tel, `inputs=${g.inputs}`);
-    ok('submit button is disabled and says so', g.btnDisabled && /not available/i.test(g.btn), g.btn);
-    ok('section states callback is unavailable', /not available yet/i.test(g.text));
-    ok('no success or thanks message', !/thanks|thank you|we will call|has been submitted|request received/i.test(g.text));
-    await p.evaluate(() => document.querySelector('#act-guidance form').requestSubmit?.());
-    await sleep(300);
-    ok('submit attempt sends no network request', reqs.length === 0, reqs.join(','));
+    const g = await p.evaluate(() => { const s = document.getElementById('act-guidance'); return { forms: s.querySelectorAll('form').length, link: s.querySelector('a[href="/contact"]')?.textContent.trim() ?? '', text: s.innerText }; });
+    ok('guidance section has no dead form (the real form is on /contact)', g.forms === 0, `forms=${g.forms}`);
+    ok('guidance section links to the enquiry page', /enquiry/i.test(g.link), g.link);
+    ok('guidance section no longer says a callback service is unavailable', !/not available|planned/i.test(g.text));
+    ok('opening the guidance section sends no network request', reqs.length === 0, reqs.join(','));
+    // the Comparison Studio lives on /universities since the site was split into pages
+    await p.goto(URL + '/universities', { waitUntil: 'domcontentloaded' });
+    await sleep(1500);
     const c = await p.evaluate(() => document.getElementById('act-comparison').innerText);
     ok('compare studio presents no fees, ranks, salaries or scores when empty', !/₹|lakh|LPA|rank|score|winner/i.test(c.replace(/ranked or scored/g, '').replace(/does not pick a winner/g, '')), '');
     ok('compare studio states every missing value in words (empty state explains itself)', /ledger is empty/i.test(c), '');
+    await p.goto(URL, { waitUntil: 'domcontentloaded' });
+    await sleep(1500);
     const faq = await p.evaluate(() => [...document.querySelectorAll('#act-trust button')].map((x) => x.textContent.trim()));
-    ok('FAQ no longer implies a callback form works', !faq.some((q) => /Does the callback form send/i.test(q)) && faq.some((q) => /Can I request a callback/i.test(q)), faq.join(' | '));
+    ok('FAQ points to the enquiry page and no longer mentions a callback', !faq.some((q) => /callback/i.test(q)) && faq.some((q) => /Can I ask someone a question/i.test(q)), faq.join(' | '));
     // skip link
     await p.goto(URL, { waitUntil: 'domcontentloaded' });
     await sleep(800);

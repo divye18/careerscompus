@@ -12,7 +12,7 @@ const QUICK_LINKS: FooterItem[] = [
   { label: 'Enquire', href: '/contact' },
 ];
 
-const LEGAL: FooterItem[] = [{ label: 'Privacy Policy' }, { label: 'Terms of Service' }];
+const LEGAL: FooterItem[] = [{ label: 'Privacy Policy', href: '/privacy' }, { label: 'Terms of Use', href: '/terms' }];
 
 function FooterLink({ item }: { item: FooterItem }) {
   const base = 'inline-flex items-center min-h-[44px] text-sm';
