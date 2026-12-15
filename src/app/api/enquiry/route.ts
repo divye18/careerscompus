@@ -9,7 +9,36 @@ import { checkEnquiry } from '@/content/enquiry';
  * Without them the route answers 503 "not-configured", and the form says so instead of pretending it sent.
  * Personal details are never logged.
  */
+const WINDOW_MS = 10 * 60 * 1000;
+const MAX_PER_WINDOW = 5;
+const MAX_BODY_BYTES = 10_000;
+const hits = new Map<string, number[]>();
+
+/**
+ * Best-effort limit per client address: at most 5 enquiries in 10 minutes. The counts live in this server instance's memory,
+ * so on a host that runs several instances the real limit is looser. It slows a script down; it is not a security boundary.
+ */
+function limited(request: Request): boolean {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  const now = Date.now();
+  const recent = (hits.get(ip) ?? []).filter((t) => now - t < WINDOW_MS);
+  if (recent.length >= MAX_PER_WINDOW) {
+    hits.set(ip, recent);
+    return true;
+  }
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) for (const [k, v] of hits) if (v.every((t) => now - t >= WINDOW_MS)) hits.delete(k);
+  return false;
+}
+
 export async function POST(request: Request) {
+  if (Number(request.headers.get('content-length') ?? 0) > MAX_BODY_BYTES) {
+    return Response.json({ ok: false, reason: 'invalid' }, { status: 413 });
+  }
+  if (limited(request)) {
+    return Response.json({ ok: false, reason: 'too-many' }, { status: 429, headers: { 'Retry-After': '600' } });
+  }
   let body: Record<string, unknown>;
   try {
     body = (await request.json()) as Record<string, unknown>;
@@ -53,7 +82,7 @@ export async function POST(request: Request) {
         from: process.env.ENQUIRY_FROM_EMAIL || 'CareersCompus <onboarding@resend.dev>',
         to: [to],
         reply_to: value.email,
-        subject: `New enquiry from ${value.name}${value.topic ? ` (${value.topic})` : ''}`,
+        subject: `New enquiry from ${value.name}${value.topic ? ` (${value.topic})` : ''}`.replace(/[\r\n]+/g, ' '),
         text: lines.join('\n'),
       }),
       signal: AbortSignal.timeout(10000),

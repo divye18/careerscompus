@@ -6,7 +6,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { useSearchParams } from 'next/navigation';
 import { ENQUIRY_TOPICS, LIMITS, QUALIFICATIONS, checkEnquiry, prefillFromQuery, type Enquiry, type EnquiryErrors } from '@/content/enquiry';
 
-type Status = 'idle' | 'sending' | 'sent' | 'not-configured' | 'failed';
+type Status = 'idle' | 'sending' | 'sent' | 'not-configured' | 'too-many' | 'failed';
 
 const EMPTY: Enquiry = { name: '', email: '', phone: '', state: '', topic: '', about: '', qualification: '', message: '' };
 
@@ -74,7 +74,7 @@ export function EnquiryForm() {
         setErrors(data.errors);
         setStatus('idle');
       } else {
-        setStatus(data.reason === 'not-configured' ? 'not-configured' : 'failed');
+        setStatus(data.reason === 'not-configured' ? 'not-configured' : data.reason === 'too-many' ? 'too-many' : 'failed');
       }
     } catch {
       setStatus('failed');
@@ -158,7 +158,7 @@ export function EnquiryForm() {
 
       <div aria-live="polite" className="sm:col-span-2">
         <AnimatePresence mode="wait">
-          {(status === 'not-configured' || status === 'failed') && (
+          {(status === 'not-configured' || status === 'too-many' || status === 'failed') && (
             <motion.p
               key={status}
               initial={{ opacity: 0, y: 6 }}
@@ -169,6 +169,7 @@ export function EnquiryForm() {
               className="rounded-atlas border border-ivory/20 px-4 py-3 text-[15px] leading-relaxed text-ivory"
             >
               {status === 'not-configured' && 'Sorry, enquiries can’t be sent from this preview yet. Nothing was sent; please try again once the site launches.'}
+              {status === 'too-many' && 'You have sent several enquiries in a short time. Please wait about ten minutes and try again, or email or call us using the details on this page.'}
               {status === 'failed' && 'Sorry, your enquiry could not be sent just now. Please check your connection and try again.'}
             </motion.p>
           )}

@@ -30,6 +30,6 @@ Never commit real values. `.env.example` lists the names; `.env.local` is git-ig
 
 ## 4. Known limits
 
-- The enquiry form has a honeypot field but no rate limiting; add one before heavy traffic.
+- The enquiry form has a honeypot field and a best-effort limit of 5 enquiries per address per 10 minutes. The counts live in each server instance’s memory, so on a multi-instance host use the host’s own rate limiting too.
 - The public email and phone on the Contact page are visible to scrapers.
 - Some institutions are not listed because their official sites could not be verified automatically (invalid certificate, blocked requests or JS-only pages).
