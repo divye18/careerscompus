@@ -28,7 +28,7 @@ export default function Home() {
       <div id="act-guidance" data-interim className="scroll-mt-16">
         <CounsellingCTA />
       </div>
-      <div id="act-trust" data-interim className="scroll-mt-16 py-16 sm:py-24">
+      <div id="act-trust" data-interim className="scroll-mt-16">
         {SHOW_INTERIM_SECTIONS && <PlatformPrinciples />}
         <FAQSection />
       </div>
